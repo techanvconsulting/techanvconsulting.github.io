@@ -41,6 +41,10 @@ function box(x, y, width, text, active = false) {
 const scenarios = [
   {
     id: 'openarmor',
+    questions: [
+      'Which release record should match this change?',
+      'Who can verify the file contents against the approved version?',
+    ],
     title: 'What changed the file?',
     figure: '01 / Change timeline',
     brief:
@@ -91,6 +95,10 @@ const scenarios = [
   },
   {
     id: 'warden',
+    questions: [
+      'Which team owns this source and approves read access?',
+      'Where do we check permissions before sending text to the model?',
+    ],
     title: 'Who can read this document?',
     figure: '02 / Access map',
     brief:
@@ -140,6 +148,10 @@ const scenarios = [
   },
   {
     id: 'techanv-ai',
+    questions: [
+      'Which parts of a prompt may leave our network?',
+      'Who can read the agent and model logs, and how long are they kept?',
+    ],
     title: 'Where does the prompt go?',
     figure: '03 / Request route',
     brief:
@@ -218,17 +230,41 @@ for (const [key, title, options] of demo.inputs) {
   });
   form.append(group);
 }
+for (const question of demo.questions) {
+  const item = document.createElement('li');
+  item.textContent = question;
+  $('#notes ul').append(item);
+}
+$('#print').onclick = () => window.print();
+
 let link;
+function prepareBrief(choices, headline) {
+  $('#reopen').href = link;
+  $('#reopen').textContent = link;
+  const subject = `TechAnv lab: ${demo.title}`;
+  const selections = demo.inputs.map(([, title, options], i) => `${title}: ${options[choices[i]]}`);
+  const body = [
+    'Hi TechAnv,',
+    'I tried this example in your engineering lab. How would you approach it in our environment?',
+    selections.join('\n'),
+    `Simulated result: ${headline}`,
+    link,
+  ].join('\n\n');
+  $('#ask').href = `mailto:contact@techanv.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 function update() {
   const inputs = new FormData(form);
   svg.replaceChildren();
-  const [headline, explanation] = demo.draw(demo.inputs.map(([key]) => Number(inputs.get(key))));
+  const choices = demo.inputs.map(([key]) => Number(inputs.get(key)));
+  const [headline, explanation] = demo.draw(choices);
   $('#result h3').textContent = headline;
   $('#result p').textContent = explanation;
   const params = new URLSearchParams(inputs);
   params.set('demo', demo.id);
   link = new URL('?' + params, location.href).href;
   history.replaceState(null, '', link);
+  prepareBrief(choices, headline);
   $('#link').hidden = true;
   $('#copied').textContent = '';
 }
