@@ -189,7 +189,8 @@ addEventListener(
   },
   { passive: true },
 );
-new ResizeObserver(measure).observe(body);
+// Defer layout writes until after WebKit delivers resize notifications.
+new ResizeObserver(() => requestAnimationFrame(measure)).observe(body);
 addEventListener('resize', measure);
 document.fonts.ready.then(measure);
 compact.addEventListener('change', setupMotion);
@@ -292,6 +293,18 @@ function renderFinale(progress) {
   }
 }
 setupMotion();
+
+// The footer can exceed a viewport. Land on the signature, not the first row.
+function landOnSignature() {
+  if (!['#contact', '#signature'].includes(location.hash)) return;
+  const target = document.documentElement.scrollHeight;
+  if (wheel) {
+    wheel.resize();
+    wheel.scrollTo(target, { immediate: true });
+  } else window.scrollTo({ top: target, behavior: 'instant' });
+}
+window.addEventListener('hashchange', landOnSignature);
+window.addEventListener('load', () => requestAnimationFrame(landOnSignature));
 
 // Stagger the label roll without duplicating its accessible name.
 all('nav > *').forEach((item, index) => {
