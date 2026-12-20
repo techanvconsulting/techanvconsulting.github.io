@@ -15,8 +15,9 @@
   <meta property="og:image" content="https://techanv.com/assets/media/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=7029ab827a43">
-  <script src="assets/js/main.js?v=b03c29c50caa" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=12370b802bec">
+  <script src="assets/js/lenis-1.3.32.min.js" defer></script>
+  <script src="assets/js/main.js?v=2e463d422d2c" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"TechAnv Consulting",
      "url":"https://techanv.com/","logo":"https://techanv.com/assets/img/mark.svg",
@@ -48,6 +49,7 @@
   </header>
   <div class="guides" aria-hidden="true"><div></div></div>
   <main id="home">
+    <div class="opening">
     <section class="hero" aria-labelledby="headline">
       <h1 id="headline">Your business moves fast.<br> Your tech should keep up.<br> <strong>We make sure it does.</strong></h1>
       <div class="intro">
@@ -65,10 +67,12 @@
           <span>TechAnv</span>
           <video muted loop playsinline preload="none" poster="assets/media/form-1.webp" data-src="assets/media/preview.mp4" aria-hidden="true"></video>
           <span>Consulting</span>
+          <b class="film-title" aria-hidden="true">OpenArmor</b>
         </button>
         <button class="playback" aria-label="Pause animation"></button>
       </div>
     </section>
+    </div>
 
     <div class="night">
       <section class="split" id="about" aria-label="About TechAnv">
@@ -186,6 +190,17 @@
         </div>
       </section>
     </div>
+    <section class="finale" aria-labelledby="invitation">
+      <div class="scene">
+        <img src="assets/media/platforms.webp" alt="" width="1440" height="960" loading="lazy">
+        <canvas aria-hidden="true"></canvas>
+        <p aria-hidden="true">Follow the signal.</p>
+        <div class="invitation">
+          <h2 id="invitation">What’s slowing<br> your team down?</h2>
+          <button class="btn primary arrow" data-contact="call">Schedule an intro call</button>
+        </div>
+      </div>
+    </section>
   </main>
   <footer id="contact">
     <button data-contact="talk" class="arrow">Let’s Talk</button>
@@ -196,16 +211,17 @@
       <a href="#home">Back to top ↑</a>
     </div>
     <p>© TechAnv Consulting</p>
+    <a class="brand" href="#home" aria-label="TechAnv Consulting home"><span>TechAnv</span> <span>Consulting</span></a>
   </footer>
 
-  <dialog id="gallery" aria-labelledby="art-title">
+  <dialog data-lenis-prevent id="gallery" aria-labelledby="art-title">
     <div class="gallery-top"><h2 id="art-title" aria-live="polite">OpenArmor</h2><button class="close" aria-label="Close gallery">×</button></div>
     <div class="gallery-stage">
       <video loop muted playsinline preload="none" aria-label="Metallic kinetic sculpture"></video>
     </div>
     <div class="controls"><button aria-label="Previous artwork">←</button><button aria-label="Next artwork">→</button><span class="counter"></span><button class="playback" aria-label="Pause animation"></button><a class="arrow" href="#openarmor">Case study</a></div>
   </dialog>
-  <dialog id="inquiry" aria-labelledby="contact-title">
+  <dialog data-lenis-prevent id="inquiry" aria-labelledby="contact-title">
     <button class="close" aria-label="Close contact panel">×</button>
     <h2 id="contact-title">Let’s Talk</h2>
     <div class="options">
