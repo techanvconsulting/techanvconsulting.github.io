@@ -1,182 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Techanv Consulting - IT Consulting Services for Optimal Technology</title>
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Techanv Consulting offers IT consulting services to optimize your technology infrastructure and enhance your business potential. Contact us today to learn more." />
-    <meta name="keywords"
-        content="Techanv, IT consulting services, technology solutions, technology infrastructure, business optimization, TechAnv" />
-    <meta name="author" content="Techanv Consulting | IT Consulting Services" />
-    <link rel="canonical" href="https://techanv.com/" />
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Techanv Consulting - IT Consulting Services for Optimal Technology" />
-    <meta property="og:description"
-        content="Techanv Consulting offers IT consulting services to optimize your technology infrastructure and enhance your business potential. Contact us today to learn more." />
-    <meta property="og:image" content="https://techanv.com/assets/img/hero-bg.avif" />
-    <meta property="og:url" content="https://techanv.com/" />
-    <meta property="og:type" content="website" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Techanv Consulting - IT Consulting Services for Optimal Technology" />
-    <meta name="twitter:description"
-        content="Techanv Consulting offers IT consulting services to optimize your technology infrastructure and enhance your business potential. Contact us today to learn more." />
-    <meta name="twitter:image" content="https://techanv.com/assets/img/hero-bg.avif" />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Techanv Consulting",
-            "url": "https://techanv.com",
-            "logo": "https://techanv.com/assets/img/logo1.png",
-            "description": "Techanv Consulting offers IT consulting services to optimize your technology infrastructure and enhance your business potential.",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "123 Techanv St.",
-                "addressLocality": "Vadodara",
-                "addressRegion": "GJ",
-                "postalCode": "390019",
-                "addressCountry": "IN"
-            },
-            "contactPoint": {
-                "@type": "ContactPoint",
-                "telephone": "+91-940-760-1376",
-                "contactType": "Owner"
-            },
-            "sameAs": [
-                "https://github.com/techanvconsulting",
-                "https://github.com/openarmor",
-                "https://www.instagram.com/techanvconsulting",
-                "https://www.linkedin.com/company/techanv"
-            ]
-        }
-    </script>
-
-    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechAnv Consulting — Cybersecurity, AI &amp; IT Consulting</title>
+  <meta name="description" content="TechAnv is an independent IT consultancy in Vadodara, India. We secure infrastructure, build open-source AI platforms and advise engineering teams worldwide.">
+  <link rel="canonical" href="https://techanv.com/">
+  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#cecece">
+  <meta property="og:title" content="TechAnv Consulting — Cybersecurity, AI &amp; IT Consulting">
+  <meta property="og:description" content="We build AI platforms and secure the systems they run on. Meet the team behind OpenArmor, Warden and TechAnv AI.">
+  <meta property="og:url" content="https://techanv.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://techanv.com/assets/media/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"TechAnv Consulting",
+     "url":"https://techanv.com/","logo":"https://techanv.com/assets/img/mark.svg",
+     "email":"contact@techanv.com","telephone":"+91-940-760-1376",
+     "address":{"@type":"PostalAddress","addressLocality":"Vadodara","addressRegion":"Gujarat","addressCountry":"IN"},
+     "sameAs":["https://github.com/techanvconsulting","https://github.com/openarmor","https://www.instagram.com/techanvconsulting","https://www.linkedin.com/company/techanv"]}
+  </script>
 </head>
-
 <body>
-    <!--==================== HEADER ====================-->
-    <header class="header">
-        <nav class="nav container">
-            <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list">
-                    <li class="nav__item">
-                        <a href="https://blog.techanv.com" class="nav__link">
-                            <i class="bx bx-edit-alt nav__icon"></i>
-                            Blog
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="https://projects.techanv.com" class="nav__link">
-                            <i class="bx bx-code-block nav__icon"></i>
-                            Projects
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="https://github.com/techanvconsulting" class="nav__link" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="bx bxl-github nav__icon"></i>
-                            GitHub
-                        </a>
-                    </li>
-                </ul>
+  <a class="skip" href="#home">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="#home" aria-label="TechAnv Consulting home"><span>TechAnv</span> <span>Consulting</span></a>
+    <p class="positioning">(Technology partner for<br> growing companies)</p>
+    <nav id="menu" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <button data-gallery="0">Gallery</button>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#about">About</a>
+      <a class="mobile" href="https://blog.techanv.com">Blog</a>
+    </nav>
+    <button class="talk arrow" data-contact="talk">Let’s Talk</button>
+    <button class="menu-toggle mobile" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span></button>
+    <button class="sound" aria-label="Ambient sound" aria-pressed="false" title="Toggle sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+    <div class="actions">
+      <button class="btn primary arrow" data-contact="call">Schedule a<span>n intro</span> call</button>
+      <button class="btn arrow" data-contact="message">Send a message</button>
+    </div>
+  </header>
+  <div class="guides" aria-hidden="true"><div></div></div>
+  <main id="home">
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline">Your business moves fast.<br> Your tech should keep up.<br> <strong>We make sure it does.</strong></h1>
+      <div class="intro">
+        <p>TechAnv is an independent IT consultancy based in India, working with teams around the world.</p>
+        <p><strong>We build AI platforms and secure the systems they run on.</strong> From the first architecture review to production, you work directly with our engineers.</p>
+      </div>
+      <button class="btn primary arrow mobile" data-contact="call">Schedule an intro call</button>
+      <dl class="metrics">
+        <div><dt>Public repositories</dt><dd>40+</dd></div>
+        <div><dt>Core disciplines</dt><dd>3</dd></div>
+        <div><dt>Technical support</dt><dd>24/7</dd></div>
+      </dl>
+      <div class="reel">
+        <button class="preview" data-gallery="0" aria-label="TechAnv Consulting motion gallery">
+          <span>TechAnv</span>
+          <video muted loop playsinline preload="none" poster="assets/media/form-1.webp" data-src="assets/media/preview.mp4" aria-hidden="true"></video>
+          <span>Consulting</span>
+        </button>
+        <button class="playback" aria-label="Pause animation"></button>
+      </div>
+    </section>
 
-                <div class="nav__close" id="nav-close">
-                    <i class="bx bx-x"></i>
-                </div>
+    <div class="night">
+      <section class="split" id="about" aria-label="About TechAnv">
+        <aside class="rail">
+          <div class="numbers">
+            <div class="controls">
+              <button aria-label="Previous fact">←</button><button aria-label="Next fact">→</button>
+              <span class="counter">1/2</span>
             </div>
-
-            <div class="nav__toggle" id="nav-toggle">
-                <i class="bx bx-menu"></i>
+            <div aria-live="polite">
+              <p><b>40+</b> Public repositories<br> on GitHub</p>
+              <p hidden><b>24/7</b> Support for live<br> systems</p>
             </div>
-        </nav>
-    </header>
+          </div>
+        </aside>
+        <div class="story">
+          <h2>We’ve seen how a business can outgrow its technology. The script one person wrote to save an hour is now running every night, moving customer data between five different tools.</h2>
+          <p>The first thing we do is follow that data. Where does it go? Who has access? What breaks if a service goes down?</p>
+          <figure>
+            <img src="assets/media/studio.webp" width="1440" height="960" loading="lazy" alt="Sunlit corridor between glass-walled workspaces">
+            <figcaption><h3>Start with what’s<br> already working.</h3><p>We’re TechAnv Consulting, based in Vadodara, India. We work with your engineers to decide what to keep, what to protect and where AI can save people time.</p></figcaption>
+          </figure>
+          <a class="text-link arrow" href="https://blog.techanv.com">Read our engineering blog</a>
+        </div>
+      </section>
 
-    <!--==================== MAIN ====================-->
-    <main class="main">
-        <!--==================== HOME ====================-->
-        <section class="home">
-            <div class="home__container container">
-                <div class="home__data">
-                    <h1 class="home__title">Welcome to Techanv!</h1>
-
-                    <hr class="home__rule" />
-
-                    <div class="home__desc-grid">
-                        <p class="home__description">
-                            We believe in offering our clients a seamless and hassle-free
-                            experience — devoid of surprises or complexities. Transparency,
-                            integrity, and trust in every engagement.
-                        </p>
-                        <p class="home__description home__description--secondary">
-                            From open-source security with <strong>OpenArmor</strong> and
-                            secure AI development with <strong>Warden</strong> to intelligent
-                            <strong>AI platforms</strong> — we build technology that empowers
-                            businesses to move faster, safer, and smarter.
-                        </p>
-                    </div>
-
-                    <div class="home__stats">
-                        <span class="home__stat"><i class="bx bxl-github"></i> Open Source</span>
-                        <span class="home__stat-sep">·</span>
-                        <span class="home__stat"><i class="bx bx-brain"></i> AI-First</span>
-                        <span class="home__stat-sep">·</span>
-                        <span class="home__stat"><i class="bx bx-shield-quarter"></i> Security</span>
-                        <span class="home__stat-sep">·</span>
-                        <span class="home__stat"><i class="bx bx-check-circle"></i> Transparent</span>
-                    </div>
-
-                    <div class="home__buttons">
-                        <a href="https://ai.techanv.com" class="home__button home__button--primary">
-                            <i class="bx bx-brain"></i> AI Platform
-                        </a>
-                        <a href="https://github.com/openarmor" class="home__button home__button--outline"
-                            target="_blank" rel="noopener noreferrer">
-                            <i class="bx bxl-github"></i> OpenArmor
-                        </a>
-                        <a href="https://warden.techanv.com" class="home__button home__button--outline"
-                            target="_blank" rel="noopener noreferrer">
-                            <i class="bx bx-shield-quarter"></i> Warden
-                        </a>
-                    </div>
-                </div>
+      <section id="case-studies" aria-label="Case studies">
+        <div class="split project" id="openarmor">
+          <div class="rail">
+            <p>Selected work <span>01 / 03</span></p>
+            <div class="summary">
+              <h2>OpenArmor</h2>
+              <a class="btn arrow" href="https://github.com/openarmor">View on GitHub</a>
+              <p>Open-source security tools for engineers who need to see what’s happening on their machines.</p>
             </div>
+          </div>
+          <div class="showcase">
+            <button class="poster armor" data-gallery="0" aria-label="View OpenArmor motion study">
+              <img src="assets/media/form-1.webp" alt="A twisted ring of polished metal fins" loading="lazy" width="920" height="920">
+              <span>OpenArmor</span>
+            </button>
+            <div class="detail">
+              <img src="assets/media/board.webp" alt="Close view of a circuit board" loading="lazy" width="1440" height="960">
+              <div><h3>What changed?</h3><p>A file on a server changes. Was it a scheduled update or something unexpected? OpenArmor’s Linux monitoring tools help operators trace changes to the source.</p><p>Our file monitor uses eBPF to watch a file and record when it changes. The code is public, so teams can adapt it to the systems they run.</p><a class="arrow" href="https://github.com/openarmor/ebpf-file-monitor">Explore the file monitor</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="split project" id="warden">
+          <div class="rail">
+            <p>Selected work <span>02 / 03</span></p>
+            <div class="summary">
+              <h2>Warden</h2>
+              <a class="btn arrow" href="https://github.com/techanvconsulting/warden">View on GitHub</a>
+              <p>A TechAnv project focused on security throughout the AI development lifecycle.</p>
+            </div>
+          </div>
+          <div class="showcase">
+            <button class="poster warden" data-gallery="1" aria-label="Open Warden motion study">
+              <img src="assets/media/form-2.webp" alt="A twisting stack of metallic plates" loading="lazy" width="920" height="920">
+              <span>Warden</span>
+            </button>
+            <div class="detail">
+              <img src="assets/media/platforms.webp" alt="Code editor on a developer’s desk" loading="lazy" width="1440" height="960">
+              <div><h3>Before deployment.</h3><p>When a team adds a model to an application, it also gives that model access to part of the business. Which documents can it read? What actions can it take?</p><p>Warden brings those questions into development, when engineers can still change the design.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="split project" id="techanv-ai">
+          <div class="rail">
+            <p>Selected work <span>03 / 03</span></p>
+            <div class="summary">
+              <h2>TechAnv AI</h2>
+              <a class="btn arrow" href="https://ai.techanv.com">Visit platform</a>
+              <p>An open-source platform for adding AI agents, content tools and analytics to websites.</p>
+            </div>
+          </div>
+          <div class="showcase">
+            <button class="poster platform" data-gallery="2" aria-label="Open TechAnv AI motion study">
+              <img src="assets/media/form-3.webp" alt="A sculpted sphere made of parallel metal sheets" loading="lazy" width="920" height="920">
+              <span>TechAnv AI</span>
+            </button>
+            <div class="detail">
+              <img src="assets/media/network.webp" alt="Cables linking servers in a rack" loading="lazy" width="1440" height="960">
+              <div><h3>Run it yourself.</h3><p>Adding an AI assistant to a website often means sending customer conversations to a third party.</p><p>TechAnv AI gives developers the option to host the platform themselves. They choose where it runs and can inspect the code behind each integration.</p><a class="arrow" href="https://projects.techanv.com">All TechAnv projects</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
-            <footer class="home__footer">
-                <a href="tel:+919407601376" class="home__footer-link">
-                    <i class="bx bx-phone"></i> +91 9407601376
-                </a>
-                <span class="home__footer-sep">|</span>
-                <a href="mailto:contact@techanv.com" class="home__footer-link">
-                    <i class="bx bx-envelope"></i> contact@techanv.com
-                </a>
-                <span class="home__footer-sep">|</span>
-                <a href="https://github.com/techanvconsulting" class="home__footer-link" target="_blank"
-                    rel="noopener noreferrer">
-                    <i class="bx bxl-github"></i> techanvconsulting
-                </a>
-            </footer>
-        </section>
-    </main>
+    <div class="day">
+      <section id="services">
+        <h2>Three ways we can<br> work together.</h2>
+        <article>
+          <img src="assets/media/network.webp" loading="lazy" alt="Network equipment in a server room" width="1440" height="810">
+          <div><h3>Cybersecurity</h3><p>We review your network and web applications, map where sensitive data travels and help your team fix the most important gaps first.</p><button data-contact="message" class="arrow">Discuss security</button></div>
+        </article>
+        <article>
+          <img src="assets/media/platforms.webp" loading="lazy" alt="A development workstation at night" width="1440" height="810">
+          <div><h3>AI platforms</h3><p>We build and deploy AI tools around a specific task, like answering support questions from your own documentation. You choose the model and where to host it.</p><button data-contact="message" class="arrow">Discuss AI</button></div>
+        </article>
+        <article>
+          <img src="assets/media/consulting.webp" loading="lazy" alt="Two people reviewing a project in a meeting room" width="1440" height="810">
+          <div><h3>IT consulting</h3><p>Planning a migration or reviewing a vendor? We compare the options against your current architecture, budget and data protection requirements.</p><button data-contact="message" class="arrow">Discuss your plans</button></div>
+        </article>
+      </section>
+      <section id="faq">
+        <h2>Before we<br> get started.</h2>
+        <div>
+          <details open><summary>What happens on the first call?</summary><p>We’ll ask what your team is trying to do, where you’re getting stuck and what you’ve tried. A description of the problem is enough. Please keep credentials and private data out of your message.</p></details>
+          <details><summary>Can we start with a review?</summary><p>Yes. We can focus on a single application, integration or architecture decision and give your engineers a prioritized list of next steps.</p></details>
+          <details><summary>Do you work with our existing engineering team?</summary><p>Yes. We work directly with the people who build and operate your software, from the first design discussion through deployment.</p></details>
+          <details><summary>How much will it cost?</summary><p>That depends on the systems involved and how much you want us to build. Share your goals, timeline and budget so we can outline the work and costs before you commit.</p></details>
+          <details><summary>Can we see your code?</summary><p>Explore our public projects on <a href="https://github.com/techanvconsulting">TechAnv’s GitHub</a> and the <a href="https://github.com/openarmor">OpenArmor organization</a>.</p></details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="contact">
+    <button data-contact="talk" class="arrow">Let’s Talk</button>
+    <div>
+      <address><a href="mailto:contact@techanv.com">contact@techanv.com</a><a href="tel:+919407601376">+91 94076 01376</a>Vadodara, India</address>
+      <div><a href="https://blog.techanv.com">Blog</a><a href="https://projects.techanv.com">Projects</a><a href="https://github.com/techanvconsulting">GitHub</a></div>
+      <div><a href="https://www.linkedin.com/company/techanv">LinkedIn</a><a href="https://www.instagram.com/techanvconsulting">Instagram</a></div>
+      <a href="#home">Back to top ↑</a>
+    </div>
+    <p>© TechAnv Consulting</p>
+  </footer>
 
-    <a href="https://www.techanv.com" class="site-logo">
-        <img src="assets/img/logo1.png" alt="TechAnv IT Consulting Services Logo" width="140" />
-    </a>
-
-    <script src="assets/js/main.js"></script>
-    <script type="module" src="assets/js/animate.js"></script>
+  <dialog id="gallery" aria-labelledby="art-title">
+    <div class="gallery-top"><h2 id="art-title" aria-live="polite">OpenArmor</h2><button class="close" aria-label="Close gallery">×</button></div>
+    <div class="gallery-stage">
+      <video loop muted playsinline preload="none" aria-label="Metallic kinetic sculpture"></video>
+    </div>
+    <div class="controls"><button aria-label="Previous artwork">←</button><button aria-label="Next artwork">→</button><span class="counter"></span><button class="playback" aria-label="Pause animation"></button><a class="arrow" href="#openarmor">Case study</a></div>
+  </dialog>
+  <dialog id="inquiry" aria-labelledby="contact-title">
+    <button class="close" aria-label="Close contact panel">×</button>
+    <h2 id="contact-title">Let’s Talk</h2>
+    <div class="options">
+      <button class="btn primary arrow" data-contact="call">Schedule an intro call</button>
+      <button class="btn arrow" data-contact="message">Send a message</button>
+    </div>
+    <form hidden>
+      <label>Your name<input name="person" autocomplete="name" maxlength="90" required></label>
+      <label>Preferred day, time &amp; time zone<input name="slot" maxlength="120" placeholder="e.g. Thursday, 3 pm IST"></label>
+      <label>What are you working on?<textarea rows="3" maxlength="800" required></textarea></label>
+      <button class="btn primary arrow">Open email draft</button>
+      <p>Send the draft in your email app. <span>We’ll confirm a time by email.</span></p>
+    </form>
+    <address><a class="arrow" href="mailto:contact@techanv.com">contact@techanv.com</a><a class="arrow" href="tel:+919407601376">+91 94076 01376</a></address>
+  </dialog>
 </body>
-
 </html>
