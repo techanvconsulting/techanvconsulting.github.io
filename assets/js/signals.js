@@ -1,3 +1,30 @@
+// Advance only visible artwork. Sharing the player state keeps pause, dialogs and background tabs in sync.
+function animateSignal(element, paint) {
+  let inView = false,
+    frame,
+    previous = 0,
+    elapsed = 0;
+  function step(now) {
+    if (now - previous >= 32) {
+      elapsed += Math.min(65, now - previous);
+      previous = now;
+      paint(elapsed / 1000);
+    }
+    frame = requestAnimationFrame(step);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (inView && !document.body.classList.contains('motion-stopped')) {
+      previous = performance.now();
+      frame = requestAnimationFrame(step);
+    } else if (inView) paint(elapsed / 1000);
+  }
+  document.addEventListener('motionchange', sync);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    sync();
+  }).observe(element);
+}
 (() => {
   'use strict';
   const time = document.querySelector('.locator time');
@@ -54,30 +81,17 @@
   });
   node('circle', { cx: 280, cy: 280, r: 22, fill: '#ff633a' });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let inView = false,
-    frame;
-  function draw() {
-    frame = null;
+  animateSignal(orbit, (seconds) => {
     const rect = orbit.getBoundingClientRect();
     const position = motion.matches
       ? 0
       : (rect.top + rect.height / 2 - innerHeight / 2) / (rect.height + innerHeight);
     rings.forEach((g, i) => {
-      const angle = i * 44 + position * (i % 2 ? 1 : -1) * (54 + 23 * i);
+      const angle = i * 44 + (i % 2 ? 1 : -1) * (position * (54 + 23 * i) + seconds * (5 + 1.2 * i));
       g.setAttribute('transform', `rotate(${angle} 280 280)`);
     });
     svg.style.transform = `translateX(${position * 10}%) scale(${1.03 - position * 0.3})`;
-  }
-  function requestDraw() {
-    if (inView && !frame) frame = requestAnimationFrame(draw);
-  }
-  new IntersectionObserver(([e]) => {
-    inView = e.isIntersecting;
-    requestDraw();
-  }).observe(orbit);
-  window.addEventListener('scroll', requestDraw, { passive: true });
-  window.addEventListener('resize', requestDraw);
-  motion.addEventListener('change', requestDraw);
+  });
 
   // Illustrations are entirely local: no file writes, account data, or network requests.
   const monitor = document.querySelector('#openarmor .lab');
@@ -89,8 +103,7 @@
     row.textContent = `${new Date().toISOString().slice(11, 19)}   File modified`;
     if (events.childElementCount === 3) events.firstElementChild.remove();
     events.append(row);
-    monitor.querySelector('output').textContent =
-      `${count} ${count === 1 ? 'change' : 'changes'} recorded`;
+    monitor.querySelector('output').textContent = `${count} ${count === 1 ? 'change' : 'changes'} recorded`;
   };
   const review = document.querySelector('#warden .lab');
   const roles = ['Support', 'Engineering', 'Finance'];
@@ -116,7 +129,7 @@
   };
 })();
 
-// Halftone surface. Draw only when the pointer moves, or the viewport changes.
+// Halftone surface. Mix a continuous wave with the pointer position.
 (() => {
   const field = document.querySelector('.signal-map');
   const ctx = field.getContext('2d');
@@ -124,9 +137,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let phase = 0,
     bias = 0,
-    next;
+    time = 0;
   function raster() {
-    next = null;
     if (!field.width || !field.height) return;
     const w = field.width,
       h = field.height;
@@ -137,15 +149,20 @@
         edge = Math.sin(Math.PI * u) ** 0.65;
       for (let j = 0; j < 25; j++) {
         const v = j / 24;
-        const wave = Math.sin(7 * u + 3.2 * v + phase) + 0.46 * Math.cos(10 * u - 3 * v + bias);
+        const wave =
+          Math.sin(7 * u + 3.2 * v + phase + time) + 0.46 * Math.cos(10 * u - 3 * v + bias - time * 0.62);
         const x = pitch * (i + 0.25);
         const y = h * (0.5 + edge * (wave * 0.207 + (v - 0.5) * 0.37));
-        const size = Math.max(0.55, pitch * edge * (0.33 + 0.19 * Math.cos(7 * u + 3 * v + phase)));
+        const size = Math.max(0.55, pitch * edge * (0.33 + 0.19 * Math.cos(7 * u + 3 * v + phase + time)));
         ctx.fillStyle = j === 12 ? '#f34e1c' : `rgba(25,25,23,${0.25 + 0.68 * edge})`;
         ctx.fillRect(x, y, size, size);
       }
     }
   }
+  animateSignal(field, (seconds) => {
+    time = seconds * 1.2;
+    raster();
+  });
   new ResizeObserver(([entry]) => {
     const dpr = Math.min(devicePixelRatio, 2);
     field.width = Math.round(entry.contentRect.width * dpr);
@@ -153,10 +170,8 @@
     raster();
   }).observe(field);
   window.addEventListener('pointermove', (e) => {
-    if (!field.width || e.pointerType === 'touch' || reduced.matches || scrollY > innerHeight * 0.4)
-      return;
+    if (!field.width || e.pointerType === 'touch' || reduced.matches || scrollY > innerHeight * 0.4) return;
     phase = 2.5 * (e.clientX / innerWidth - 0.5);
     bias = 3 * (e.clientY / innerHeight - 0.5);
-    if (!next) next = requestAnimationFrame(raster);
   });
 })();

@@ -204,7 +204,7 @@ const index = scenarios.indexOf(demo);
 document.body.dataset.demo = demo.id;
 const current = document.querySelectorAll('nav a')[index];
 current.setAttribute('aria-current', 'page');
-document.title = `${current.lastChild.textContent} — TechAnv Engineering Lab`;
+if (query.get('demo') === demo.id) document.title = `${current.lastChild.textContent} — TechAnv Engineering Lab`;
 $('#project').href = `../#${demo.id}`;
 $('#question').textContent = demo.title;
 $('#figure').textContent = demo.figure;

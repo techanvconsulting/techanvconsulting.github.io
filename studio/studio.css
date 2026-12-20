@@ -61,24 +61,12 @@ input:focus-visible + span {
 }
 .brand {
   display: grid;
-  align-content: center;
-  gap: 3px;
-  line-height: 0.98;
-  font-size: 0.82rem;
-  font-weight: 740;
-  letter-spacing: -0.055em;
-}
-.brand span {
-  display: flex;
   align-items: center;
-  gap: 3px;
+  min-height: 44px;
 }
-.brand span::after {
-  content: '';
-  background: currentColor;
-  flex: 1;
-  height: 0.75em;
-  min-width: 1.6em;
+.brand img {
+  width: clamp(76px, 11vw, 156px);
+  height: auto;
 }
 h1 {
   font-size: 1.12rem;
@@ -337,9 +325,6 @@ input:checked + span {
   }
 }
 @media (max-width: 380px) {
-  .brand {
-    font-size: 10px;
-  }
   #copy {
     padding: 0 8px;
     font-size: 12px;

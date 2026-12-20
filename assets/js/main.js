@@ -28,22 +28,46 @@ const layers = [...all('.poster, .story img, .detail img, #services img')].map((
   }
   return { element };
 });
-let bar, height, lift, nightTop, dayTop, finaleTop, duration, screenHeight;
+// The reel's aspect ratio drives both grid lines. Once the left rail has
+// reached its final width, the horizontal line docks against the header.
+const hold = 430;
+const dock = 680;
+const drift = 50;
+const opening = $('.opening');
+const metrics = all('.metrics div');
+const numbers = $('.numbers');
+const railCards = [...all('.rail')].map((element) => ({ element }));
+const story = $('.story');
+const lastProject = $('.project:last-child .showcase');
+let bar, height, lift, nightTop, dayTop, finaleTop, duration, screenHeight, screenWidth;
+let startY, fullY, split;
 let wheel;
 function setupMotion() {
   wheel?.destroy();
   wheel = null;
   if (!reduced.matches && !compact.matches && window.Lenis) {
-    wheel = new Lenis({ autoRaf: true, lerp: 0.205, prevent: (el) => el.tagName === 'DIALOG' });
+    wheel = new Lenis({ autoRaf: true, lerp: 0.135, prevent: (el) => el.tagName === 'DIALOG' });
   }
   measure();
 }
 function measure() {
   day.style.transform = '';
+  story.style.translate = '';
   height = hero.offsetHeight;
   screenHeight = scene.offsetHeight;
   bar = parseFloat(getComputedStyle(root).scrollPaddingTop);
-  lift = intro.offsetHeight + innerWidth * 0.016;
+  screenWidth = root.clientWidth;
+  const width = screenWidth;
+  const gap = width * 0.0135;
+  lift = intro.offsetHeight + width * 0.016;
+  split = Math.max(29, Math.min(38, 39000 / width));
+  // Keep enough space for the introduction on short landscape screens.
+  startY = Math.max(bar + lift, height - gap * 2 - (width * 0.412) / 1.85);
+  fullY = Math.max(bar, height - gap * 2 - (width * (0.9666 - split / 100)) / 1.85);
+  const animate = !compact.matches && !reduced.matches;
+  hero.style.setProperty('--initial-seam', `${startY}px`);
+  body.style.setProperty('--split', `${split}%`);
+  opening.style.height = animate ? `${height + hold - (fullY - bar) - drift}px` : '';
   nightTop = night.offsetTop;
   dayTop = day.offsetTop;
   finaleTop = finale.offsetTop;
@@ -53,48 +77,102 @@ function measure() {
     layer.top = r.top + scrollY;
     layer.height = r.height;
   }
+  for (const card of railCards) {
+    const r = card.element.parentElement.getBoundingClientRect();
+    card.top = r.top + scrollY;
+    card.height = r.height;
+  }
   updateSpread();
 }
-// First hold the film against the bottom edge, then let it scroll behind the masthead.
+function drawOpening(y, still) {
+  const grow = still ? 0 : range(y, 0, hold);
+  const release = still ? 0 : range(y, hold, dock);
+  const side = 55.45 + (split - 55.45) * grow;
+  const seam = startY + (fullY - startY) * grow + (bar - fullY) * release;
+  const film = height - startY - (fullY - startY) * grow;
+  const change = still ? 0 : smooth(range(y, 245, 440));
+  const gray = Math.round(206 - 187 * change);
+  body.style.backgroundColor = `rgb(${gray},${gray},${gray})`;
+  night.style.setProperty('--curtain', body.style.backgroundColor);
+  night.style.setProperty('--overlap', `${Math.max(0, y + height - nightTop)}px`);
+  body.style.setProperty('--x', `${side}%`);
+  body.style.setProperty('--y', `${seam}px`);
+  masthead.style.setProperty('--contrast', 1 - 0.9 * Math.sin(change * Math.PI));
+  actions.style.setProperty('--lift', `${Math.max(0, lift - Math.max(0, startY - seam - 40))}px`);
+  actions.style.setProperty('--shorten', 1 - smooth(range(grow, 0.38, 0.85)));
+  hero.style.setProperty('--pin', `${still ? 0 : Math.min(y, hold)}px`);
+  // Move the story by the same amount as the reel until both scroll normally.
+  story.style.translate = still || release === 1 ? '' : `0 ${(fullY - bar + drift) * (1 - release)}px`;
+  hero.style.setProperty('--drift', `${-drift * release}px`);
+  hero.style.setProperty('--film', `${film}px`);
+  hero.style.setProperty('--fade', still ? 1 : 1 - range(y, 0, 250));
+  intro.style.opacity = still ? '' : 1 - range(y, 0, 118);
+  intro.inert = !still && y >= 118;
+  metrics.forEach((item, i) => {
+    item.style.opacity = still ? '' : 1 - range(y, 230 - 115 * i, 410 - 115 * i);
+  });
+}
 function updateSpread() {
   const y = Math.max(0, scrollY);
   const mobile = compact.matches;
   const still = reduced.matches;
-  const t = y / height;
-  const grow = still ? 0 : range(t, 0, 0.535);
-  const release = still ? Number(t > 0.5) : range(t, 0.535, 0.86);
-  const shade = still ? release : smooth(range(t, 0.29, 0.6));
   const daylight = range(y, dayTop - screenHeight, dayTop - bar);
   const ending = duration ? clamp((y - finaleTop) / duration) : 1;
-  const atEnd = duration ? ending > 0.76 : y >= finaleTop - bar;
+  const atEnd = duration ? ending > 0.72 : y >= finaleTop - bar;
+  const inNight = mobile || still ? y >= nightTop - bar - 1 : y >= 343;
   body.classList.toggle('light', daylight >= 0.999 && !atEnd);
-  body.classList.toggle(
-    'dark',
-    atEnd || (daylight < 0.999 && (mobile ? y >= nightTop - bar - 1 : shade > 0.48)),
-  );
+  body.classList.toggle('dark', atEnd || (daylight < 0.999 && inNight));
   body.classList.toggle('closing', atEnd);
+  body.classList.toggle('static-bar', still && !mobile && y > 0);
   if (!mobile) {
-    const side = 55.45 - 23.45 * grow - 3 * release;
-    const seam = height * (0.598 - 0.203 * grow) * (1 - release) + bar * release;
-    const gray = Math.round(206 - 187 * shade);
-    body.style.backgroundColor = `rgb(${gray},${gray},${gray})`;
-    body.style.setProperty('--x', `${side}%`);
-    body.style.setProperty('--y', `${seam}px`);
-    hero.style.setProperty('--film', `${height * (0.402 + 0.203 * grow)}px`);
-    hero.style.setProperty('--fade', still ? 1 : 1 - range(t, 0, 0.3125));
-    actions.style.setProperty('--lift', `${lift * (1 - smooth(range(t, 0.27, 0.65)))}px`);
-    guides.style.opacity = 1 - daylight;
-    day.style.transform = still || daylight >= 1 ? '' : `scale(${0.5 + 0.5 * smooth(daylight)})`;
+    drawOpening(y, still);
+    if (still && inNight) {
+      body.style.backgroundColor = 'var(--black)';
+      body.style.setProperty('--x', `${split}%`);
+      body.style.setProperty('--y', `${bar}px`);
+      actions.style.setProperty('--lift', '0px');
+      actions.style.setProperty('--shorten', 0);
+    }
   } else {
     body.style.backgroundColor = '';
-    day.style.transform = '';
+    masthead.style.removeProperty('--contrast');
+    story.style.translate = '';
+    hero.style.removeProperty('--fade');
+    metrics.forEach((item) => (item.style.opacity = ''));
+    hero.style.setProperty('--mobile-drift', `${still ? 0 : Math.min(y, height) * 0.16}px`);
+    intro.style.opacity = '';
+    intro.inert = false;
   }
-  const zoom = still ? 0 : mobile ? range(t, 0.16, 0.54) : grow;
-  hero.style.setProperty('--zoom', zoom);
-  hero.style.setProperty('--wipe', smooth(range(zoom, 0.46, 0.95)));
+  const expand = smooth(daylight);
+  const transition = !mobile && !still;
+  const lead = Math.max(0, nightTop - y - bar);
+  numbers.style.translate = transition && lead ? `0 ${-lead}px` : '';
+  numbers.inert = transition && y < 610;
+  numbers.style.opacity = transition ? smooth(range(y, 530, 740)) : '';
+  night.style.setProperty('--exit', transition ? 1 - smooth(range(daylight, 0, 0.43)) : 1);
+  story.style.setProperty(
+    '--read',
+    transition ? `${100 * (1 - range(y, nightTop - screenHeight * 0.68, nightTop - bar))}%` : '0%',
+  );
+  guides.style.opacity = 1 - daylight;
+  masthead.style.setProperty(
+    '--handoff',
+    transition ? 1 - smooth(range(daylight, 0.1, 0.6)) + smooth(range(daylight, 0.96, 1)) : 1,
+  );
+  day.style.transform = transition && daylight < 1 ? `scale(${0.5 + 0.5 * expand})` : '';
+  lastProject.style.translate = transition && daylight > 0 ? `${-split * expand}vw 0` : '';
+  for (const { element, top, height: size } of railCards) {
+    const progress = range(y + screenHeight, top, top + size);
+    const enter = smooth(range(y + screenHeight, top, top + 160));
+    element.style.setProperty('--progress', still ? 1 : progress);
+    element.style.setProperty('--enter', mobile || still ? 1 : enter);
+  }
   for (const { element, top, height: size } of layers) {
-    const p = (y + innerHeight - top) / (innerHeight + size);
-    if (p >= 0 && p <= 1) element.style.setProperty('--depth', still ? 0 : p - 0.5);
+    const p = (y + screenHeight - top) / (screenHeight + size);
+    if (still || (p >= 0 && p <= 1)) {
+      element.style.setProperty('--depth', still ? 0 : p - 0.5);
+      element.style.setProperty('--unmask', still ? 1 : smooth(range(p, 0, 0.23)));
+    }
   }
   renderFinale(ending);
 }
@@ -117,54 +195,99 @@ document.fonts.ready.then(measure);
 compact.addEventListener('change', setupMotion);
 reduced.addEventListener('change', setupMotion);
 
-// A typography field breaks up into the pixels of the closing photograph.
+// Zoom out of a single line into columns of copy, then resolve the field
+// into the photograph. Cache the typesetting rather than laying it out per tick.
 const canvas = $('.scene canvas');
 const ctx = canvas.getContext('2d');
+const field = document.createElement('canvas');
+field.width = 0;
 let lastFrame;
+function typeset() {
+  const type = field.getContext('2d');
+  const copy = [...all('.intro p, .story > h2, .story > p, .detail p, #services p')]
+    .map((element) => element.textContent)
+    .join(' ')
+    .split(' ');
+  field.width = 3 * 420;
+  field.height = 1400;
+  type.font = '500 24px Inter, sans-serif';
+  type.fillStyle = '#56575c';
+  let word = 0;
+  for (let column = 0; column < 3; column++) {
+    for (let row = 0; row < 50; row++) {
+      if (row % 9 === 0) continue;
+      let line = '';
+      while (type.measureText(line + copy[word]).width < 385) {
+        line += copy[word] + ' ';
+        word = (word + 1) % copy.length;
+      }
+      type.fillText(line, column * 420 + 18, 28 * row + 24);
+    }
+  }
+}
 function renderFinale(progress) {
-  const frame = duration ? Math.round(progress * 240) : -1;
-  if (frame === lastFrame && canvas.width === innerWidth && canvas.height === screenHeight) return;
+  const frame = duration ? Math.round(progress * 400) : -1;
+  const w = screenWidth,
+    h = screenHeight;
+  if (frame === lastFrame && canvas.width === w && canvas.height === h) return;
   lastFrame = frame;
-  const p = duration ? frame / 240 : 1;
-  const reveal = duration ? smooth(range(p, 0.71, 0.89)) : 1;
+  const p = duration ? frame / 400 : 1;
+  const reveal = smooth(range(p, 0.76, 0.91));
   scene.style.setProperty('--reveal', reveal);
-  scene.style.setProperty('--title', duration ? 1 - range(p, 0.14, 0.34) : 0);
+  scene.style.setProperty('--title', 1 - smooth(range(p, 0.18, 0.37)));
+  scene.style.setProperty('--focus', smooth(range(p, 0, 0.08)));
   invitation.inert = reveal < 0.65;
   if (!ctx || !duration) return;
-  const w = innerWidth,
-    h = screenHeight;
   if (canvas.width !== w || canvas.height !== h) {
     canvas.width = w;
     canvas.height = h;
   }
   ctx.clearRect(0, 0, w, h);
-  if (p >= 0.93) return;
+  if (p >= 0.79) return;
   ctx.fillStyle = '#fafaf8';
   ctx.fillRect(0, 0, w, h);
   if (!p) return;
-  const dissolve = range(p, 0.5, 0.93);
-  const size = 9 + 15 * (1 - smooth(range(p, 0.12, 0.5)));
-  const rows = Math.ceil(h / size) + 1;
-  const source =
-    '  trace.route   /  services   edge   log  :  response    TechAnv    platform   /   telemetry    latency   =   status   200     ';
-  ctx.font = `${size * 0.82}px monospace`;
-  ctx.fillStyle = `rgba(20,24,34,${0.47 * smooth(range(p, 0, 0.3))})`;
-  const step = size * 14;
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col * step < w; col++) {
-      const i = (row * 29 + col * 23 + Math.floor(p * 35)) % source.length;
-      ctx.fillText((source + source).slice(i, i + 26), col * step, (row + 1) * size);
+  if (!field.width) typeset();
+  const zoom = smooth(range(p, 0.12, 0.47));
+  const scatter = smooth(range(p, 0.36, 0.58));
+  const dissolve = range(p, 0.54, 0.79);
+  const size = (compact.matches ? 19 : 32) * (1 - zoom) + 8 * zoom;
+  const scale = size / 24;
+  const tileW = scale * field.width,
+    tileH = scale * field.height;
+  ctx.globalAlpha = smooth(range(p, 0.08, 0.24)) * (0.63 - scatter * 0.48);
+  const origin = (w - tileW) / 2;
+  for (let x = (origin % tileW) - tileW; x < w; x += tileW) {
+    for (let y = ((h / 2 - tileH * 0.55) % tileH) - tileH; y < h; y += tileH) {
+      ctx.drawImage(field, x, y, tileW, tileH);
     }
   }
-  if (!dissolve) return;
-  // Stable noise thresholds let the same cells reassemble on reverse scroll.
-  const cell = compact.matches ? 7 : 10;
+  ctx.globalAlpha = 1;
+  // Repeatable positions keep the effect continuous on reverse scroll.
   let seed = 2735;
+  const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const symbols = '01+/.#:~';
+  ctx.font = `${size}px monospace`;
+  ctx.fillStyle = `rgba(10,55,130,${0.4 * Math.sin(Math.PI * range(p, 0, 0.3))})`;
+  if (p < 0.3) {
+    for (let i = 0; i < 240; i++) {
+      const x = random() * w,
+        y = random() * h;
+      ctx.fillText(symbols[i % symbols.length], x, y + (1 - zoom) * Math.sin(i + p * 16) * 60);
+    }
+  }
+  if (!scatter) return;
+  const cell = Math.max(6, Math.ceil(w / 180));
+  ctx.fillStyle = `rgba(18,69,148,${0.56 * scatter})`;
   for (let y = 0; y < h; y += cell) {
     for (let x = 0; x < w; x += cell) {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      if (dissolve > 0.52 * (seed / 4294967296) + 0.48 * Math.hypot(x / w - 0.5, y / h - 0.5) * 1.414)
+      const noise = random();
+      const distance = Math.hypot(x / w - 0.5, y / h - 0.5) * Math.SQRT2;
+      if (dissolve && dissolve > 0.46 * noise + 0.54 * distance) {
         ctx.clearRect(x, y, cell, cell);
+      } else if (noise + distance * 0.17 < 0.33 * scatter) {
+        ctx.fillRect(x, y, 2, 2);
+      }
     }
   }
 }
@@ -246,35 +369,57 @@ const reel = $('.preview video');
 const artwork = $('#gallery video');
 const projects = [...all('.project')];
 let current = 0;
-let visible = false;
+const onScreen = new Set();
+const chapterControl = $('.chapter-playback');
 let paused = reduced.matches || !!navigator.connection?.saveData;
-function playback(video, play) {
-  const control = video === reel ? $('.reel .playback') : $('#gallery .playback');
-  control.classList.toggle('paused', !play);
-  control.setAttribute('aria-label', play ? 'Pause animation' : 'Play animation');
+function playClip(video, play) {
   if (!play) return video.pause();
-  if (!video.src) video.src = video.dataset.src;
+  if (!video.paused) return;
+  if (!video.src) video.src = (compact.matches && video.dataset.portrait) || video.dataset.src;
+  video.muted = true;
   video.play().catch((error) => {
-    if (error.name !== 'AbortError') playback(video, false);
+    if (error.name === 'NotAllowedError') {
+      paused = true;
+      syncPlayback();
+    }
   });
 }
 function syncPlayback() {
-  playback(reel, !paused && visible && !gallery.open && !inquiry.open && !document.hidden);
-  if (gallery.open) playback(artwork, !paused && !document.hidden);
-  else artwork.pause();
+  const running = !paused && !document.hidden;
+  const inline = running && !gallery.open && !inquiry.open;
+  body.classList.toggle('motion-stopped', !inline);
+  for (const item of all('.reel video, .poster video')) {
+    playClip(item, inline && onScreen.has(item));
+  }
+  playClip(artwork, running && gallery.open);
+  chapterControl.hidden = !onScreen.size || onScreen.has(reel);
+  all('.playback').forEach((button) => {
+    button.classList.toggle('paused', paused);
+    button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+  });
+  document.dispatchEvent(new Event('motionchange'));
 }
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
+compact.addEventListener('change', () => {
+  reel.removeAttribute('src');
+  reel.load();
   syncPlayback();
-}).observe(reel);
+});
+const observer = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) onScreen.add(entry.target);
+    else onScreen.delete(entry.target);
+  }
+  syncPlayback();
+});
+all('.preview video, .poster video, .orbit, .photo').forEach((item) => observer.observe(item));
 reduced.addEventListener('change', () => {
-  paused = reduced.matches;
+  paused = reduced.matches || !!navigator.connection?.saveData;
   syncPlayback();
 });
 document.addEventListener('visibilitychange', syncPlayback);
 all('.playback').forEach((button) =>
   button.addEventListener('click', () => {
-    paused = !button.classList.contains('paused');
+    paused = !paused;
     syncPlayback();
   }),
 );
@@ -287,7 +432,7 @@ function showArt(index) {
   const preset = ['shape=knot&ink=iris', 'shape=bloom&ink=ember', 'shape=tide&ink=lime'];
   $('#design-link').href = 'studio/?' + preset[current];
   $('#gallery .counter').textContent = `${current + 1}/${projects.length}`;
-  artwork.poster = project.querySelector('img').src;
+  artwork.poster = project.querySelector('video').poster;
   artwork.removeAttribute('src');
   artwork.dataset.src = `assets/media/form-${current + 1}.mp4`;
   artwork.load();

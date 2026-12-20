@@ -69,24 +69,12 @@ footer {
 }
 .brand {
   display: grid;
-  align-content: center;
-  gap: 3px;
-  line-height: 0.98;
-  font-size: 0.82rem;
-  font-weight: 730;
-  letter-spacing: -0.055em;
-}
-.brand span {
-  display: flex;
   align-items: center;
-  gap: 4px;
+  min-height: 44px;
 }
-.brand span::after {
-  content: '';
-  background: currentColor;
-  flex: 1;
-  height: 0.75em;
-  min-width: 1.8em;
+.brand img {
+  width: clamp(76px, 11vw, 156px);
+  height: auto;
 }
 h1 {
   font-size: 1.04rem;
@@ -406,9 +394,7 @@ footer p {
   h1 {
     font-size: 13px;
   }
-  .brand {
-    font-size: 10px;
-  }
+
   label span {
     font-size: 13px;
     padding: 6px 8px;
@@ -453,6 +439,25 @@ footer p {
   }
 }
 
+@font-face {
+  font-family: Nunito;
+  src: url(../assets/fonts/Nunito-400.woff2);
+  font-weight: 400;
+}
+@font-face {
+  font-family: Nunito;
+  src: url(../assets/fonts/Nunito-800.woff2);
+  font-weight: 800;
+}
+@font-face {
+  font-family: JetBrains;
+  src: url(../assets/fonts/JetBrainsMono-Regular.woff2);
+}
+@media screen {
+  .brand img {
+    filter: brightness(0) invert(1);
+  }
+}
 /* Use the current choices and SVG directly, including when printing during animation. */
 @page {
   margin: 15mm;
@@ -461,20 +466,33 @@ footer p {
   :root {
     color-scheme: light;
     background: white;
-    color: #161614;
-    font-size: 11pt;
-    --line: 1px solid #bbb;
+    font:
+      400 10.75pt/1.4 Nunito,
+      sans-serif;
+    letter-spacing: normal;
+    color: #10161c;
+    --line: 1px solid #b7c2cc;
   }
   body {
     display: block;
     min-height: 0;
-    --ink: #5633a2;
+    --ink: #136f87;
   }
-  body[data-demo='warden'] {
-    --ink: #a13b13;
+  .brand img {
+    width: 34mm;
+    filter: brightness(0);
   }
-  body[data-demo='techanv-ai'] {
-    --ink: #436409;
+  h2::after {
+    content: '';
+    display: block;
+    width: 16mm;
+    margin-top: 2mm;
+    border-bottom: 1mm solid var(--ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
   }
   header,
   footer {
@@ -484,12 +502,12 @@ footer p {
   header::after {
     content: 'SCENARIO BRIEF';
     margin-left: auto;
-    font: 10pt monospace;
+    font:
+      9pt JetBrains,
+      monospace;
     letter-spacing: 0.08em;
   }
-  .brand span::after {
-    print-color-adjust: exact;
-  }
+
   .back,
   #share,
   #link,
@@ -518,7 +536,9 @@ footer p {
     background: none;
     color: var(--ink);
     padding: 5mm 0 3mm;
-    font: 10pt monospace;
+    font:
+      9pt JetBrains,
+      monospace;
     min-height: 0;
     text-transform: uppercase;
   }
@@ -604,7 +624,9 @@ footer p {
     margin: 2mm 0 0 5mm;
   }
   #reopen {
-    font: 9pt monospace;
+    font:
+      9pt JetBrains,
+      monospace;
     letter-spacing: 0;
     text-decoration: underline;
     overflow-wrap: anywhere;
