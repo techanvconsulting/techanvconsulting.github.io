@@ -1,0 +1,33 @@
+@media screen {
+  header:not(.masthead) .brand { width:clamp(76px,11vw,156px); flex:none; }
+  .brand .wordmark {
+    grid-area: 1/1;
+    width: 100%;
+    height: auto;
+    color: #111;
+    display: block;
+    pointer-events: none;
+  }
+  .brand:has(.wordmark) img {
+    grid-area: 1/1;
+    opacity: 0;
+  }
+  .brand .fold {
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  .dark .brand .wordmark,
+  footer .brand .wordmark,
+  body[data-demo] .brand .wordmark {
+    color: #f6f5f2;
+  }
+  footer .brand {
+    width: 100%;
+    margin: clamp(50px, 6vw, 120px) 0 1vw;
+  }
+}
+@media print {
+  .wordmark {
+    display: none;
+  }
+}

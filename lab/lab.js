@@ -1,6 +1,6 @@
 'use strict';
 const $ = (selector) => document.querySelector(selector);
-const svg = $('svg');
+const svg = $('.instrument svg');
 const tint = 'var(--accent)';
 const muted = '#545451';
 
