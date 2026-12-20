@@ -324,7 +324,7 @@ all('[data-contact]').forEach((button) =>
     const mode = button.dataset.contact;
     const call = mode === 'call';
     $('#contact-title').textContent = call
-      ? 'Schedule an intro call'
+      ? 'Request an intro call'
       : mode === 'message'
         ? 'Send a message'
         : 'Let’s Talk';
