@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check sitemap and search metadata
+        run: python3 .github/check_search.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
