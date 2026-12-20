@@ -283,7 +283,9 @@ function showArt(index) {
   const project = projects[current];
   gallery.style.setProperty('--tint', getComputedStyle(project.querySelector('.poster')).backgroundColor);
   $('#art-title').textContent = project.querySelector('h2').textContent;
-  $('#gallery a').href = '#' + project.id;
+  $('#gallery .controls a').href = '#' + project.id;
+  const preset = ['shape=knot&ink=iris', 'shape=bloom&ink=ember', 'shape=tide&ink=lime'];
+  $('#design-link').href = 'studio/?' + preset[current];
   $('#gallery .counter').textContent = `${current + 1}/${projects.length}`;
   artwork.poster = project.querySelector('img').src;
   artwork.removeAttribute('src');
@@ -302,7 +304,7 @@ gallery.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') showArt(current + 1);
   if (e.key === 'ArrowLeft') showArt(current - 1);
 });
-$('#gallery a').onclick = () => gallery.close();
+$('#gallery .controls a').onclick = () => gallery.close();
 all('dialog').forEach((dialog) => {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.addEventListener('close', () => {

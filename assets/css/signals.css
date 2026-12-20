@@ -360,3 +360,18 @@
   }
   .opening h1:has(> span) { animation: none; }
 }
+
+#design-link {
+  font-size: 1.05rem;
+  letter-spacing: -.03em;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  vertical-align: top;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.gallery-top {align-items: flex-start}
+@media (max-width: 440px) {
+  #art-title {font-size: 2rem}
+}

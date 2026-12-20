@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal Studio — TechAnv Consulting</title>
+    <meta
+      name="description"
+      content="Shape a moving line sculpture in your browser. Mix color and motion, then save your design as a high-resolution wallpaper."
+    />
+    <link rel="canonical" href="https://techanv.com/studio/" />
+    <link rel="icon" href="../assets/img/mark.svg" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../" aria-label="TechAnv Consulting home"
+        ><span>TechAnv</span> <span>Consulting</span></a
+      >
+      <h1>Signal Studio</h1>
+      <a href="../" class="home">← Home</a>
+      <button id="copy">Copy design link ↗</button>
+    </header>
+    <main>
+      <section class="stage" aria-label="Wallpaper preview">
+        <div class="readout"><span id="title"></span><span id="pixels"></span></div>
+        <div class="viewport">
+          <canvas
+            width="1280"
+            height="720"
+            aria-label="Generative line sculpture. Use the controls to adjust its appearance."
+            >Canvas support is required to draw your artwork.</canvas
+          >
+        </div>
+        <div class="transport">
+          <button id="play">Play</button>
+          <input aria-label="Animation frame" type="range" id="frame" min="0" max="359" value="0" />
+          <span id="degrees"></span>
+        </div>
+      </section>
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="tools">
+          <h2 id="editor-title">Make a wallpaper.</h2>
+          <button id="shuffle">Shuffle ↻</button>
+        </div>
+        <p>Move the sliders or drag the artwork. Save the frame you like.</p>
+        <fieldset>
+          <legend>01 / Form</legend>
+          <label><input type="radio" name="shape" value="knot" checked /><span>Knot</span></label>
+          <label><input type="radio" name="shape" value="bloom" /><span>Bloom</span></label>
+          <label><input type="radio" name="shape" value="tide" /><span>Tide</span></label>
+        </fieldset>
+        <fieldset class="colors">
+          <legend>02 / Ink</legend>
+          <label><input type="radio" name="ink" value="iris" checked /><span>Iris</span></label>
+          <label><input type="radio" name="ink" value="ember" /><span>Ember</span></label>
+          <label><input type="radio" name="ink" value="lime" /><span>Lime</span></label>
+          <label><input type="radio" name="ink" value="frost" /><span>Frost</span></label>
+        </fieldset>
+        <div class="sliders">
+          <label
+            >Twist <span id="twist-value"></span
+            ><input type="range" min="0" max="100" value="45" id="twist"
+          /></label>
+          <label
+            >Lines <span id="lines-value"></span
+            ><input type="range" min="24" max="144" value="88" id="lines"
+          /></label>
+        </div>
+        <fieldset>
+          <legend>03 / Canvas</legend>
+          <label><input type="radio" name="format" value="desktop" checked /><span>Desktop</span></label>
+          <label><input type="radio" name="format" value="phone" /><span>Phone</span></label>
+          <label><input type="radio" name="format" value="square" /><span>Square</span></label>
+        </fieldset>
+        <div class="export"><button id="save">Save PNG ↓</button><button id="reset">Reset</button></div>
+        <p id="notice" role="status">Rendered on this device. No uploads.</p>
+        <input id="share-url" aria-label="Copy this link" readonly hidden />
+        <noscript>Enable JavaScript to use the editor.</noscript>
+      </section>
+    </main>
+  </body>
+</html>
