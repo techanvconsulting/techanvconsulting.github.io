@@ -11,8 +11,8 @@
     <link rel="icon" href="../assets/img/mark.svg" />
     <link rel="canonical" href="https://techanv.com/lab/" />
     <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="lab.css" />
-    <script src="lab.js" defer></script>
+    <link rel="stylesheet" href="lab.css?v=brief1" />
+    <script src="lab.js?v=brief1" defer></script>
   </head>
   <body>
     <header>
@@ -48,12 +48,21 @@
           <h3></h3>
           <p></p>
         </div>
+        <div class="followup">
+          <button id="print">Print / Save PDF</button>
+          <a id="ask" href="mailto:contact@techanv.com">Email this scenario ↗</a>
+        </div>
       </section>
     </main>
+    <aside id="notes" aria-label="Scenario brief">
+      <h4>Questions for your team</h4>
+      <ul></ul>
+      <a id="reopen"></a>
+    </aside>
     <footer>
       <p>Illustrative rules and sample data. Runs locally in your browser.</p>
       <a id="project" href="../#case-studies">View project ↗</a>
-      <a href="mailto:contact@techanv.com?subject=Engineering%20lab">Talk to an engineer ↗</a>
+      <a href="mailto:contact@techanv.com">contact@techanv.com ↗</a>
     </footer>
   </body>
 </html>

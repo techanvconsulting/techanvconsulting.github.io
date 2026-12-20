@@ -418,3 +418,214 @@ footer p {
     font-size: 13px;
   }
 }
+#notes {
+  display: none;
+}
+.followup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  margin-top: 1rem;
+  font-size: 0.93rem;
+}
+.followup button {
+  padding: 0 1rem;
+  background: var(--accent);
+  color: #141413;
+}
+.followup button:hover {
+  background: white;
+}
+.followup a {
+  color: white;
+}
+.followup a:hover {
+  color: var(--accent);
+}
+@media (max-width: 375px) {
+  .followup {
+    gap: 0 0.8rem;
+    font-size: 13px;
+  }
+  .followup button {
+    padding: 0 0.75rem;
+  }
+}
+
+/* Use the current choices and SVG directly, including when printing during animation. */
+@page {
+  margin: 15mm;
+}
+@media print {
+  :root {
+    color-scheme: light;
+    background: white;
+    color: #161614;
+    font-size: 11pt;
+    --line: 1px solid #bbb;
+  }
+  body {
+    display: block;
+    min-height: 0;
+    --ink: #5633a2;
+  }
+  body[data-demo='warden'] {
+    --ink: #a13b13;
+  }
+  body[data-demo='techanv-ai'] {
+    --ink: #436409;
+  }
+  header,
+  footer {
+    padding: 0 0 3mm;
+    gap: 5mm;
+  }
+  header::after {
+    content: 'SCENARIO BRIEF';
+    margin-left: auto;
+    font: 10pt monospace;
+    letter-spacing: 0.08em;
+  }
+  .brand span::after {
+    print-color-adjust: exact;
+  }
+  .back,
+  #share,
+  #link,
+  #copied,
+  nav a:not([aria-current]),
+  #reset,
+  .followup,
+  #project,
+  label:has(input:not(:checked)) {
+    display: none;
+  }
+  nav,
+  main,
+  .settings,
+  .instrument,
+  #notes {
+    display: block;
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+  nav a[aria-current] {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    background: none;
+    color: var(--ink);
+    padding: 5mm 0 3mm;
+    font: 10pt monospace;
+    min-height: 0;
+    text-transform: uppercase;
+  }
+  nav span {
+    font: inherit;
+    margin: 0;
+  }
+  nav span::after {
+    content: ' /';
+  }
+  h2,
+  h3 {
+    font-size: 25pt;
+  }
+  p,
+  #result p,
+  footer p {
+    margin: 2mm 0 0;
+    max-width: 100%;
+    color: #31312f;
+  }
+  form {
+    display: flex;
+    gap: 5mm;
+    border-block: var(--line);
+    padding: 3mm 0;
+    margin: 5mm 0;
+  }
+  fieldset {
+    display: block;
+    width: 50%;
+  }
+  fieldset + fieldset {
+    margin: 0;
+  }
+  legend,
+  .caption,
+  .caption span + span {
+    display: block;
+    color: #40403f;
+    font-size: 9pt;
+  }
+  input:checked + span {
+    border: none;
+    padding: 0;
+    min-height: 0;
+    color: #161614;
+    background: none;
+    font-size: 14pt;
+  }
+  svg {
+    width: 118mm;
+    max-width: 100%;
+    padding: 1mm 0 2mm;
+    --accent: var(--ink);
+  }
+  svg .pulse {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  svg text,
+  svg text.key {
+    fill: #161614;
+    font-size: 18px;
+  }
+  svg text.dark {
+    fill: white;
+  }
+  svg rect[fill='#141413'] {
+    fill: white;
+  }
+  #result {
+    border-top: var(--line);
+    color: var(--ink);
+    min-height: 0;
+    padding: 4mm 0;
+  }
+  #notes {
+    border-top: var(--line);
+    padding-top: 4mm;
+  }
+  #notes ul {
+    margin: 2mm 0 0 5mm;
+  }
+  #reopen {
+    font: 9pt monospace;
+    letter-spacing: 0;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+    display: block;
+    margin: 5mm 0;
+    min-height: 0;
+  }
+  footer {
+    display: flex;
+    padding: 3mm 0;
+    font-size: 9pt;
+    flex-wrap: nowrap;
+  }
+  footer p,
+  footer a {
+    padding: 0;
+    min-height: 0;
+    margin: 0;
+    width: auto;
+  }
+  footer a {
+    margin-left: auto;
+  }
+}
