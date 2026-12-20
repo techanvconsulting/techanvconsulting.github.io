@@ -113,13 +113,13 @@
 .detail p {
   line-height: 1.36;
 }
-.showcase .poster img {
+.showcase .poster video {
   translate: calc(var(--depth, 0) * -24%) calc(var(--depth, 0) * 15%);
 }
 .showcase .poster span {
   translate: calc(var(--depth, 0) * 14%) calc(var(--depth, 0) * -54%);
 }
-#warden .poster img {
+#warden .poster video {
   translate: calc(var(--depth, 0) * 36%) 0;
 }
 #warden .poster span {
@@ -134,7 +134,7 @@
 #techanv-ai .poster {
   aspect-ratio: 1.9;
 }
-#techanv-ai .poster img {
+#techanv-ai .poster video {
   rotate: calc(var(--depth, 0) * -80deg);
 }
 #techanv-ai .detail {
@@ -241,9 +241,6 @@
   margin-bottom: 1.3rem;
 }
 @media (min-width: 801px) and (min-height: 540px) {
-  .finale {
-    height: 240svh;
-  }
   .lab > .micro {
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -316,9 +313,6 @@
   .masthead .talk:not(.menu-open .talk) {
     top: calc(var(--top) - 10px);
   }
-  .finale {
-    height: 215svh;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .finale {
@@ -349,29 +343,21 @@
     content: ' ';
   }
 }
-/* Keep the opening copy readable even mid-entrance or during an early scroll. */
-@keyframes signal-enter {
-  from { translate: 0 0.24em; }
-  to { translate: 0 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .opening h1, .opening h1 > :not(br), .opening .intro p, .opening .hero > .btn {
-    animation: signal-enter .48s var(--ease);
-  }
-  .opening h1:has(> span) { animation: none; }
-}
-
 #design-link {
   font-size: 1.05rem;
-  letter-spacing: -.03em;
+  letter-spacing: -0.03em;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   vertical-align: top;
   text-decoration: underline;
-  text-underline-offset: .18em;
+  text-underline-offset: 0.18em;
 }
-.gallery-top {align-items: flex-start}
+.gallery-top {
+  align-items: flex-start;
+}
 @media (max-width: 440px) {
-  #art-title {font-size: 2rem}
+  #art-title {
+    font-size: 2rem;
+  }
 }
