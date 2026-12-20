@@ -244,14 +244,14 @@ input:checked + span {
 .caption span + span {
   color: #bcbcb7;
 }
-svg {
+.instrument svg {
   width: 100%;
   margin: auto;
   display: block;
   overflow: visible;
   padding-block: 1em;
 }
-svg text {
+.instrument svg text {
   fill: #eee;
   font:
     550 17px Inter,
@@ -259,12 +259,12 @@ svg text {
     sans-serif;
   letter-spacing: -0.025em;
 }
-svg text.key {
+.instrument svg text.key {
   fill: var(--accent);
   font: 16px monospace;
   letter-spacing: 0;
 }
-svg text.dark {
+.instrument svg text.dark {
   fill: #141413;
   font-weight: 650;
 }
@@ -363,12 +363,12 @@ footer p {
   .caption span + span {
     display: none;
   }
-  svg {
+  .instrument svg {
     max-width: 580px;
     padding-block: 1em;
   }
-  svg text,
-  svg text.key {
+  .instrument svg text,
+  .instrument svg text.key {
     font-size: 21px;
   }
   #result {
@@ -589,25 +589,25 @@ footer p {
     background: none;
     font-size: 14pt;
   }
-  svg {
+  .instrument svg {
     width: 118mm;
     max-width: 100%;
     padding: 1mm 0 2mm;
     --accent: var(--ink);
   }
-  svg .pulse {
+  .instrument svg .pulse {
     animation: none;
     stroke-dasharray: none;
   }
-  svg text,
-  svg text.key {
+  .instrument svg text,
+  .instrument svg text.key {
     fill: #161614;
     font-size: 18px;
   }
-  svg text.dark {
+  .instrument svg text.dark {
     fill: white;
   }
-  svg rect[fill='#141413'] {
+  .instrument svg rect[fill='#141413'] {
     fill: white;
   }
   #result {
