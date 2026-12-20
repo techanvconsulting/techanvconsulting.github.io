@@ -1,12 +1,5 @@
 User-agent: *
-Allow: /
 Disallow: /downloads/
-Disallow: /uploads/
-
-User-agent: Googlebot
-Disallow: /nogooglebot/
-
-User-agent: magicsearchbot
 Disallow: /uploads/
 
 Sitemap: https://techanv.com/sitemap.xml
