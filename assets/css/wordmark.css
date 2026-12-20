@@ -1,5 +1,8 @@
 @media screen {
-  header:not(.masthead) .brand { width:clamp(76px,11vw,156px); flex:none; }
+  header:not(.masthead) .brand {
+    width: clamp(76px, 11vw, 156px);
+    flex: none;
+  }
   .brand .wordmark {
     grid-area: 1/1;
     width: 100%;
@@ -29,5 +32,46 @@
 @media print {
   .wordmark {
     display: none;
+  }
+}
+@media screen {
+  .brand .wordmark {
+    overflow: visible;
+  }
+  #signature {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: clamp(32px, 4vw, 75px);
+  }
+  #signature .brand {
+    grid-column: 1/-1;
+    margin: 0 0 1.7vw;
+  }
+  .logo-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 1.4em;
+  }
+  .logo-controls button {
+    min-height: 44px;
+    color: #e9e8e4;
+    font-size: clamp(14px, 1.05vw, 20px);
+  }
+  .logo-controls button:hover {
+    color: #65e7d9;
+  }
+  .logo-controls [data-freeze] {
+    min-width: 44px;
+    text-align: right;
+  }
+}
+@media (max-width: 500px) {
+  #signature {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+  .logo-controls {
+    justify-content: space-between;
   }
 }

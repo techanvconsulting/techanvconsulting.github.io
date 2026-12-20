@@ -3,6 +3,14 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!window.IntersectionObserver || !Element.prototype.animate) return;
+  const panel = document.querySelector('.logo-controls');
+  const replay = panel?.querySelector('[data-replay]');
+  const freeze = panel?.querySelector('[data-freeze]');
+  let paused = false;
+  if (panel) panel.hidden = reduced.matches;
+  // A muted video being blocked should not turn off the vector wordmark.
+  const blocked = () =>
+    paused || reduced.matches || document.hidden || document.querySelector('dialog[open]');
   const letters = [
     ['M26 11.5H66', 'M46 11.5V54'],
     ['M82 11.5H116', 'M116 31.5H87Q85 31.5 85 34V41Q85 51.5 94 51.5H116'],
@@ -19,7 +27,9 @@
     const id = `fold-${index}`;
     const paths = letters
       .map((letter, i) =>
-        letter.map((d, j) => `<path pathLength="1" data-start="${i * 175 + j * 95}" d="${d}"/>`).join(''),
+        !letter.length
+          ? ''
+          : `<g class="glyph" data-i="${i}">${letter.map((d, j) => `<path pathLength="1" data-start="${i * 155 + j * 95}" d="${d}"/>`).join('')}</g>`,
       )
       .join('');
     link.insertAdjacentHTML(
@@ -42,26 +52,33 @@
     const mark = link.querySelector('.wordmark');
     const fold = mark.querySelector('.fold');
     const strokes = mark.querySelectorAll('[data-start]');
+    let visible = false;
     let animations = [];
+    let lastStart = -Infinity;
     const stop = () => {
       animations.forEach((animation) => animation.cancel());
       animations = [];
     };
     function draw() {
-      if (reduced.matches || document.body.classList.contains('motion-stopped')) return;
+      if (!visible || blocked()) return;
       stop();
-      const speed = large ? 1 : 0.57;
+      lastStart = performance.now();
+      const scale = large ? 1.18 : 0.78;
       for (const path of strokes) {
+        // Use the measured length rather than normalized dashes for Safari.
+        path.removeAttribute('pathLength');
+        const length = Math.ceil(path.getTotalLength()) + 10;
+        path.style.strokeDasharray = `${length} ${length}`;
         animations.push(
           path.animate(
             [
-              { strokeDasharray: '0 1', opacity: 0 },
-              { strokeDasharray: '.02 1', opacity: 1, offset: 0.06 },
-              { strokeDasharray: '1 1', opacity: 1 },
+              { strokeDashoffset: String(length), opacity: 0 },
+              { strokeDashoffset: String(length * 0.91), opacity: 1, offset: 0.09 },
+              { strokeDashoffset: '0', opacity: 1 },
             ],
             {
-              delay: Number(path.dataset.start) * speed,
-              duration: 540 * speed,
+              delay: Number(path.dataset.start) * scale,
+              duration: 590 * scale,
               fill: 'backwards',
               easing: 'cubic-bezier(.32,0,.12,1)',
             },
@@ -71,36 +88,82 @@
       animations.push(
         fold.animate(
           [
-            { transform: 'translateY(12px) scale(.15)', opacity: 0 },
-            { transform: 'translateY(-1px) scale(1.07)', opacity: 1, offset: 0.32 },
-            { transform: 'scale(1)', offset: 0.56 },
-            { transform: 'scale(1.07,.93)', offset: 0.79 },
-            { transform: 'scale(1)', opacity: 1 },
+            { transform: 'translateY(10px) scale(.1)', opacity: 0 },
+            { transform: 'translateY(-1px) scale(1.06)', opacity: 1, offset: 0.72 },
+            { transform: 'none', opacity: 1 },
           ],
-          { delay: 690 * speed, duration: 1020 * speed, easing: 'ease-out', fill: 'backwards' },
+          { delay: 620 * scale, duration: 550 * scale, fill: 'backwards', easing: 'ease-out' },
+        ),
+      );
+      // A travelling pulse keeps the name legible after the initial handwriting.
+      const duration = large ? 3400 : 4600;
+      for (const glyph of mark.querySelectorAll('.glyph')) {
+        const lift = large ? 6 : 4;
+        animations.push(
+          glyph.animate(
+            [
+              { transform: 'none', stroke: 'currentColor' },
+              { transform: `translateY(-${lift}px)`, stroke: '#00c6ba', offset: 0.115 },
+              { transform: 'translateY(2px)', stroke: '#5679ff', offset: 0.23 },
+              { transform: 'none', stroke: 'currentColor', offset: 0.39 },
+              { transform: 'none', stroke: 'currentColor' },
+            ],
+            {
+              delay: 1500 * scale + Number(glyph.dataset.i) * 195,
+              duration,
+              iterations: Infinity,
+              easing: 'ease-in-out',
+            },
+          ),
+        );
+      }
+      animations.push(
+        fold.animate(
+          [
+            { transform: 'none' },
+            { transform: 'translateY(-4px) rotate(9deg) scale(1.12)', offset: 0.12 },
+            { transform: 'translateY(2px) rotate(-6deg) scale(.95,1.08)', offset: 0.24 },
+            { transform: 'none', offset: 0.38 },
+            { transform: 'none' },
+          ],
+          { delay: 1500 * scale + 4 * 195, duration, iterations: Infinity, easing: 'ease-in-out' },
         ),
       );
     }
-    const visibility = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.3) draw();
-        else if (!entry.isIntersecting) stop();
-      },
-      { threshold: [0, 0.3] },
-    );
-    visibility.observe(link);
-    const replay = () => {
-      if (!animations.some((animation) => animation.playState === 'running')) draw();
+    function sync() {
+      if (panel) panel.hidden = reduced.matches;
+      if (!visible || blocked()) stop();
+      else if (!animations.length) draw();
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(link);
+    const hover = () => {
+      if (performance.now() - lastStart > 1900) draw();
     };
     link.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') replay();
+      if (e.pointerType === 'mouse') hover();
     });
     link.addEventListener('focus', () => {
-      if (link.matches(':focus-visible')) replay();
+      if (link.matches(':focus-visible')) hover();
     });
-    reduced.addEventListener('change', stop);
-    document.addEventListener('motionchange', () => {
-      if (document.body.classList.contains('motion-stopped')) stop();
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    document.addEventListener('motionchange', sync);
+    document.addEventListener('signaturechange', () => {
+      stop();
+      sync();
     });
+  });
+  function setPaused(value) {
+    paused = value;
+    if (freeze) freeze.textContent = paused ? 'Play' : 'Pause';
+    document.dispatchEvent(new Event('signaturechange'));
+  }
+  replay?.addEventListener('click', () => setPaused(false));
+  freeze?.addEventListener('click', () => setPaused(!paused));
+  document.querySelectorAll('.playback').forEach((button) => {
+    button.addEventListener('click', () => setPaused(button.classList.contains('paused')));
   });
 })();
