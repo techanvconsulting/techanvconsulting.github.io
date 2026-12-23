@@ -102,7 +102,7 @@ function read() {
 function paint() {
   $('#degrees').textContent = state.frame + '°';
   $('#frame').value = state.frame;
-  draw(canvas, state, moving() ? quality : 1);
+  draw(canvas, state, moving() ? 0.35 : 1);
 }
 function size(onlyIfChanged = false) {
   const [w, h] = formats[state.format];
@@ -144,14 +144,15 @@ function tick(now) {
   // Time between frames includes painting on the graphics side, which a script timer cannot see.
   const gap = now - lastFrame;
   lastFrame = now;
-  slow = gap < 1000 ? slow * 0.7 + gap * 0.3 : 0;
+  slow = gap < 2000 ? slow * 0.7 + gap * 0.3 : 0;
   if (slow > 38) {
+    // Leave the device at least half its time for everything else.
+    interval = Math.min(120, Math.max(interval, Math.round(slow * 2)));
     slow = 0;
-    // Sharpness gives way first, but only to half. After that, draw fewer frames.
     if (quality > 0.5) {
-      quality = Math.max(0.5, quality * 0.7);
+      quality = 0.5;
       size(true);
-    } else interval = Math.min(200, interval * 1.4);
+    }
   }
   if (now - lastTime >= interval) {
     state.frame = (state.frame + Math.min(4, Math.round((now - lastTime) / 50))) % 360;
