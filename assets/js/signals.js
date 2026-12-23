@@ -1,11 +1,11 @@
 // Advance only visible artwork. Sharing the player state keeps pause, dialogs and background tabs in sync.
-function animateSignal(element, paint) {
+function animateSignal(element, paint, interval = 32) {
   let inView = false,
     frame,
     previous = 0,
     elapsed = 0;
   function step(now) {
-    if (now - previous >= 32) {
+    if (now - previous >= interval) {
       elapsed += Math.min(65, now - previous);
       previous = now;
       paint(elapsed / 1000);
@@ -39,16 +39,13 @@ function animateSignal(element, paint) {
   tick();
   setInterval(tick, 15000);
 
-  // A type diagram: concentric paths counter-rotate as a single signal travels through them.
+  // A type diagram: concentric rings counter-rotate as a single signal travels through them.
+  // Each ring is drawn once and then only rotated, so no lettering is repainted while it moves.
   const orbit = document.querySelector('.orbit');
-  const svg = orbit.querySelector('svg');
-  const ns = 'http://www.w3.org/2000/svg';
-  function node(tag, attrs, parent = svg) {
-    const el = document.createElementNS(ns, tag);
-    for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
-    parent.append(el);
-    return el;
-  }
+  const UNITS = 560;
+  const dial = document.createElement('div');
+  dial.style.cssText = 'position:relative;width:85%;aspect-ratio:1;will-change:transform';
+  orbit.querySelector('svg').replaceWith(dial);
   const rings = [
     'TECHANV   /   CONSULTING   /   ',
     '01 · CAPTURE   +   ',
@@ -57,41 +54,74 @@ function animateSignal(element, paint) {
     '04 · REVIEW   +   ',
     '05 · RESPONSE   +   ',
   ].map((label, i) => {
-    const r = 262 - i * 39;
-    const group = node('g', { fill: i === 2 ? '#ff633a' : '#eeeee9' });
-    const id = `signal-path-${i}`;
-    node(
-      'path',
-      {
-        id,
-        d: `M ${280 - r} 280 a ${r} ${r} 0 1 1 ${2 * r} 0 a ${r} ${r} 0 1 1 ${-2 * r} 0`,
-        fill: 'none',
-      },
-      group,
-    );
-    const text = node('text', { 'font-size': i === 0 ? 16 : 14, 'xml:space': 'preserve' }, group);
-    const path = node('textPath', { href: `#${id}`, textLength: 2 * Math.PI * r - 4 }, text);
-    path.textContent = label.repeat(Math.max(2, Math.round((2 * Math.PI * r) / (label.length * 10))));
-    node(
-      'circle',
-      { cx: 280, cy: 280, r: r - 13, fill: 'none', stroke: '#ffffff44', 'stroke-dasharray': '1 5' },
-      group,
-    );
-    return group;
+    const radius = 262 - i * 39;
+    const size = 2 * (radius + 16);
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = `position:absolute;inset:${50 - (50 * size) / UNITS}%;width:${(100 * size) / UNITS}%;height:${(100 * size) / UNITS}%;will-change:transform`;
+    dial.append(canvas);
+    const turns = Math.max(2, Math.round((2 * Math.PI * radius) / (label.length * 10)));
+    const text = [...label.repeat(turns).replace(/\s+/g, ' ')];
+    return { canvas, radius, size, text, big: i === 0, color: i === 2 ? '#ff633a' : '#eeeee9' };
   });
-  node('circle', { cx: 280, cy: 280, r: 22, fill: '#ff633a' });
+  const core = document.createElement('i');
+  core.style.cssText = `position:absolute;inset:${50 - 2200 / UNITS}%;border-radius:50%;background:#ff633a`;
+  dial.append(core);
+  let drawn = 0;
+  function engrave() {
+    const pixels = Math.round(dial.offsetWidth * Math.min(devicePixelRatio, 2));
+    if (!pixels || pixels === drawn) return;
+    drawn = pixels;
+    for (const { canvas, radius, size, text, big, color } of rings) {
+      const side = Math.round((pixels * size) / UNITS);
+      canvas.width = canvas.height = side;
+      const ink = canvas.getContext('2d');
+      if (!ink) return;
+      ink.scale(side / size, side / size);
+      ink.translate(size / 2, size / 2);
+      ink.strokeStyle = '#ffffff44';
+      ink.setLineDash([1, 5]);
+      ink.beginPath();
+      ink.arc(0, 0, radius - 13, 0, 2 * Math.PI);
+      ink.stroke();
+      ink.fillStyle = color;
+      ink.font = `650 ${big ? 16 : 14}px monospace`;
+      ink.textAlign = 'center';
+      ink.rotate(-Math.PI / 2);
+      for (const letter of text) {
+        ink.fillText(letter, 0, -radius);
+        ink.rotate((2 * Math.PI) / text.length);
+      }
+    }
+  }
+  // Read the layout only when it can change, never inside a frame.
+  let middle = 0,
+    reach = 1,
+    scrolled = scrollY;
+  function locate() {
+    // Offsets ignore the shift the opening applies to this chapter; a bounding box would include it.
+    let top = 0;
+    for (let el = orbit; el; el = el.offsetParent) top += el.offsetTop;
+    scrolled = scrollY;
+    middle = top + orbit.offsetHeight / 2 - innerHeight / 2;
+    reach = orbit.offsetHeight + innerHeight;
+    engrave();
+  }
+  new ResizeObserver(() => requestAnimationFrame(locate)).observe(document.body);
+  addEventListener('scroll', () => (scrolled = scrollY), { passive: true });
+  locate();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  animateSignal(orbit, (seconds) => {
-    const rect = orbit.getBoundingClientRect();
-    const position = motion.matches
-      ? 0
-      : (rect.top + rect.height / 2 - innerHeight / 2) / (rect.height + innerHeight);
-    rings.forEach((g, i) => {
-      const angle = i * 44 + (i % 2 ? 1 : -1) * (position * (54 + 23 * i) + seconds * (5 + 1.2 * i));
-      g.setAttribute('transform', `rotate(${angle} 280 280)`);
-    });
-    svg.style.transform = `translateX(${position * 10}%) scale(${1.03 - position * 0.3})`;
-  });
+  animateSignal(
+    orbit,
+    (seconds) => {
+      const position = motion.matches ? 0 : (middle - scrolled) / reach;
+      rings.forEach(({ canvas }, i) => {
+        const angle = i * 44 + (i % 2 ? 1 : -1) * (position * (54 + 23 * i) + seconds * (5 + 1.2 * i));
+        canvas.style.transform = `rotate(${angle.toFixed(3)}deg)`;
+      });
+      dial.style.transform = `translateX(${(position * 10).toFixed(3)}%) scale(${(1.03 - position * 0.3).toFixed(4)})`;
+    },
+    0,
+  );
 
   // Illustrations are entirely local: no file writes, account data, or network requests.
   const monitor = document.querySelector('#openarmor .lab');

@@ -16,7 +16,9 @@
     travel = 1,
     active = -1,
     near = false,
-    pinned = false;
+    pinned = false,
+    y = 0,
+    drawnAt = -1;
 
   function clip(film) {
     let video = film.querySelector('video');
@@ -56,20 +58,26 @@
   }
   function draw() {
     if (!pinned) return;
-    const at = unit((scrollY - top) / travel) * films.length;
+    // Nothing changes until the chapter is about to arrive, or after it has gone.
+    const spot = Math.min(top + travel, Math.max(top - innerHeight, y));
+    if (spot === drawnAt) return;
+    drawnAt = spot;
+    const at = unit((spot - top) / travel) * films.length;
     const wipe = (i) => (i ? ease(unit((at - i + WIPE) / WIPE)) : 1);
     films.forEach((film, i) => {
       film.style.setProperty('--in', wipe(i));
       film.style.setProperty('--out', i + 1 < films.length ? wipe(i + 1) : 0);
       links[i].style.setProperty('--seen', unit(at - i));
     });
-    screen.style.setProperty('--arrive', ease(unit((scrollY - top + innerHeight) / innerHeight)));
+    screen.style.setProperty('--arrive', ease(unit((spot - top + innerHeight) / innerHeight)));
     show(Math.min(films.length - 1, Math.floor(at + WIPE / 2)));
   }
   function measure() {
     const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
     top = section.getBoundingClientRect().top + scrollY - bar;
     travel = Math.max(1, section.offsetHeight - stage.offsetHeight);
+    y = scrollY;
+    drawnAt = -1;
     draw();
   }
   function setup() {
@@ -84,6 +92,7 @@
   }
   let queued = false;
   function queue() {
+    y = scrollY; // Read before the frame's style writes, which would otherwise force a layout.
     if (queued) return;
     queued = true;
     requestAnimationFrame(() => {

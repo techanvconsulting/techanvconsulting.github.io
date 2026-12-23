@@ -78,6 +78,7 @@ def shell(title, desc, path, image, body, item, cls="", preload="", crumb=""):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{v('assets/css/films.css')}">
+  <script src="{v('assets/js/motion.js')}" defer></script>
   <script src="{v('assets/js/films.js')}" defer></script>
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
@@ -198,9 +199,12 @@ def homepage(ms):
     data["@graph"] = graph
     text = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/").replace("\n", "\n    ")
     html = html[: ld.start(2)] + text + html[ld.end(2):]
-    for path in ("assets/css/styles.css", "assets/js/main.js", "assets/css/reel.css", "assets/js/reel.js"):
+    for path in ("assets/css/styles.css", "assets/js/main.js", "assets/js/motion.js", "assets/css/signals.css", "assets/js/signals.js", "assets/css/reel.css", "assets/js/reel.js"):
         html = re.sub(re.escape(path) + r"(\?v=\w+)?\"", v(path)[1:] + '"', html)
     page.write_text(html)
+    for name in ("lab", "studio"):
+        other = ROOT / name / "index.html"
+        other.write_text(re.sub(r'assets/js/motion\.js(\?v=\w+)?"', v("assets/js/motion.js")[1:] + '"', other.read_text()))
 
 
 def video_entry(m):

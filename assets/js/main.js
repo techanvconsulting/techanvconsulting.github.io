@@ -51,9 +51,20 @@ function setupMotion() {
   }
   measure();
 }
+// Scrolling touches every chapter. Skip values that have not changed so only visible ones restyle.
+const written = new WeakMap();
+function set(element, name, value) {
+  value = String(value);
+  if (!written.has(element)) written.set(element, new Map());
+  const values = written.get(element);
+  if (values.get(name) === value) return;
+  values.set(name, value);
+  if (name.startsWith('--')) element.style.setProperty(name, value);
+  else element.style[name] = value;
+}
 function measure() {
-  day.style.transform = '';
-  story.style.translate = '';
+  set(day, 'transform', '');
+  set(story, 'translate', '');
   height = hero.offsetHeight;
   screenHeight = scene.offsetHeight;
   bar = parseFloat(getComputedStyle(root).scrollPaddingTop);
@@ -66,9 +77,9 @@ function measure() {
   startY = Math.max(bar + lift, height - gap * 2 - (width * 0.412) / 1.85);
   fullY = Math.max(bar, height - gap * 2 - (width * (0.9666 - split / 100)) / 1.85);
   const animate = !compact.matches && !reduced.matches;
-  hero.style.setProperty('--initial-seam', `${startY}px`);
-  body.style.setProperty('--split', `${split}%`);
-  opening.style.height = animate ? `${height + hold - (fullY - bar) - drift}px` : '';
+  set(hero, '--initial-seam', `${startY}px`);
+  set(body, '--split', `${split}%`);
+  set(opening, 'height', animate ? `${height + hold - (fullY - bar) - drift}px` : '');
   nightTop = night.offsetTop;
   dayTop = day.offsetTop;
   finaleTop = finale.offsetTop;
@@ -93,24 +104,24 @@ function drawOpening(y, still) {
   const film = height - startY - (fullY - startY) * grow;
   const change = still ? 0 : smooth(range(y, 245, 440));
   const gray = Math.round(206 - 187 * change);
-  body.style.backgroundColor = `rgb(${gray},${gray},${gray})`;
-  night.style.setProperty('--curtain', body.style.backgroundColor);
-  night.style.setProperty('--overlap', `${Math.max(0, y + height - nightTop)}px`);
-  body.style.setProperty('--x', `${side}%`);
-  body.style.setProperty('--y', `${seam}px`);
-  masthead.style.setProperty('--contrast', 1 - 0.9 * Math.sin(change * Math.PI));
-  actions.style.setProperty('--lift', `${Math.max(0, lift - Math.max(0, startY - seam - 40))}px`);
-  actions.style.setProperty('--shorten', 1 - smooth(range(grow, 0.38, 0.85)));
-  hero.style.setProperty('--pin', `${still ? 0 : Math.min(y, hold)}px`);
+  set(body, 'backgroundColor', `rgb(${gray},${gray},${gray})`);
+  set(night, '--curtain', `rgb(${gray},${gray},${gray})`);
+  set(night, '--overlap', `${Math.max(0, Math.min(y, dock) + height - nightTop)}px`);
+  set(body, '--x', `${side}%`);
+  set(body, '--y', `${seam}px`);
+  set(masthead, '--contrast', 1 - 0.9 * Math.sin(change * Math.PI));
+  set(actions, '--lift', `${Math.max(0, lift - Math.max(0, startY - seam - 40))}px`);
+  set(actions, '--shorten', 1 - smooth(range(grow, 0.38, 0.85)));
+  set(hero, '--pin', `${still ? 0 : Math.min(y, hold)}px`);
   // Move the story by the same amount as the reel until both scroll normally.
-  story.style.translate = still || release === 1 ? '' : `0 ${(fullY - bar + drift) * (1 - release)}px`;
-  hero.style.setProperty('--drift', `${-drift * release}px`);
-  hero.style.setProperty('--film', `${film}px`);
-  hero.style.setProperty('--fade', still ? 1 : 1 - range(y, 0, 250));
-  intro.style.opacity = still ? '' : 1 - range(y, 0, 118);
+  set(story, 'translate', still || release === 1 ? '' : `0 ${(fullY - bar + drift) * (1 - release)}px`);
+  set(hero, '--drift', `${-drift * release}px`);
+  set(hero, '--film', `${film}px`);
+  set(hero, '--fade', still ? 1 : 1 - range(y, 0, 250));
+  set(intro, 'opacity', still ? '' : 1 - range(y, 0, 118));
   intro.inert = !still && y >= 118;
   metrics.forEach((item, i) => {
-    item.style.opacity = still ? '' : 1 - range(y, 230 - 115 * i, 410 - 115 * i);
+    set(item, 'opacity', still ? '' : 1 - range(y, 230 - 115 * i, 410 - 115 * i));
   });
 }
 function updateSpread() {
@@ -128,51 +139,49 @@ function updateSpread() {
   if (!mobile) {
     drawOpening(y, still);
     if (still && inNight) {
-      body.style.backgroundColor = 'var(--black)';
-      body.style.setProperty('--x', `${split}%`);
-      body.style.setProperty('--y', `${bar}px`);
-      actions.style.setProperty('--lift', '0px');
-      actions.style.setProperty('--shorten', 0);
+      set(body, 'backgroundColor', 'var(--black)');
+      set(body, '--x', `${split}%`);
+      set(body, '--y', `${bar}px`);
+      set(actions, '--lift', '0px');
+      set(actions, '--shorten', 0);
     }
   } else {
-    body.style.backgroundColor = '';
-    masthead.style.removeProperty('--contrast');
-    story.style.translate = '';
-    hero.style.removeProperty('--fade');
-    metrics.forEach((item) => (item.style.opacity = ''));
-    hero.style.setProperty('--mobile-drift', `${still ? 0 : Math.min(y, height) * 0.16}px`);
-    intro.style.opacity = '';
+    set(body, 'backgroundColor', '');
+    set(masthead, '--contrast', '');
+    set(story, 'translate', '');
+    set(hero, '--fade', '');
+    metrics.forEach((item) => set(item, 'opacity', ''));
+    set(hero, '--mobile-drift', `${still ? 0 : Math.min(y, height) * 0.16}px`);
+    set(intro, 'opacity', '');
     intro.inert = false;
   }
   const expand = smooth(daylight);
   const transition = !mobile && !still;
   const lead = Math.max(0, nightTop - y - bar);
-  numbers.style.translate = transition && lead ? `0 ${-lead}px` : '';
+  set(numbers, 'translate', transition && lead ? `0 ${-lead}px` : '');
   numbers.inert = transition && y < 610;
-  numbers.style.opacity = transition ? smooth(range(y, 530, 740)) : '';
-  night.style.setProperty('--exit', transition ? 1 - smooth(range(daylight, 0, 0.43)) : 1);
-  story.style.setProperty(
-    '--read',
+  set(numbers, 'opacity', transition ? smooth(range(y, 530, 740)) : '');
+  set(night, '--exit', transition ? 1 - smooth(range(daylight, 0, 0.43)) : 1);
+  set(story, '--read',
     transition ? `${100 * (1 - range(y, nightTop - screenHeight * 0.68, nightTop - bar))}%` : '0%',
   );
-  guides.style.opacity = 1 - daylight;
-  masthead.style.setProperty(
-    '--handoff',
+  set(guides, 'opacity', 1 - daylight);
+  set(masthead, '--handoff',
     transition ? 1 - smooth(range(daylight, 0.1, 0.6)) + smooth(range(daylight, 0.96, 1)) : 1,
   );
-  day.style.transform = transition && daylight < 1 ? `scale(${0.5 + 0.5 * expand})` : '';
-  lastStage.style.translate = transition && daylight > 0 ? `${-split * expand}vw 0` : '';
+  set(day, 'transform', transition && daylight < 1 ? `scale(${0.5 + 0.5 * expand})` : '');
+  set(lastStage, 'translate', transition && daylight > 0 ? `${-split * expand}vw 0` : '');
   for (const { element, top, height: size } of railCards) {
     const progress = range(y + screenHeight, top, top + size);
     const enter = smooth(range(y + screenHeight, top, top + 160));
-    element.style.setProperty('--progress', still ? 1 : progress);
-    element.style.setProperty('--enter', mobile || still ? 1 : enter);
+    set(element, '--progress', still ? 1 : progress);
+    set(element, '--enter', mobile || still ? 1 : enter);
   }
   for (const { element, top, height: size } of layers) {
     const p = (y + screenHeight - top) / (screenHeight + size);
     if (still || (p >= 0 && p <= 1)) {
-      element.style.setProperty('--depth', still ? 0 : p - 0.5);
-      element.style.setProperty('--unmask', still ? 1 : smooth(range(p, 0, 0.23)));
+      set(element, '--depth', still ? 0 : p - 0.5);
+      set(element, '--unmask', still ? 1 : smooth(range(p, 0, 0.23)));
     }
   }
   renderFinale(ending);
@@ -235,9 +244,9 @@ function renderFinale(progress) {
   lastFrame = frame;
   const p = duration ? frame / 400 : 1;
   const reveal = smooth(range(p, 0.76, 0.91));
-  scene.style.setProperty('--reveal', reveal);
-  scene.style.setProperty('--title', 1 - smooth(range(p, 0.18, 0.37)));
-  scene.style.setProperty('--focus', smooth(range(p, 0, 0.08)));
+  set(scene, '--reveal', reveal);
+  set(scene, '--title', 1 - smooth(range(p, 0.18, 0.37)));
+  set(scene, '--focus', smooth(range(p, 0, 0.08)));
   invitation.inert = reveal < 0.65;
   if (!ctx || !duration) return;
   if (canvas.width !== w || canvas.height !== h) {
