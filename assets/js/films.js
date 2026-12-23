@@ -1,4 +1,4 @@
-// Film player: format switch, chapter seeking and deep links (#t=12). Index cards preview on hover or in view.
+// Film player: format switch, chapter seeking and deep links (?t=12, as used by search key moments). Index cards preview on hover or in view.
 (() => {
   const theatre = document.querySelector('.theatre');
   if (theatre) {
@@ -25,7 +25,7 @@
       theatre.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     };
     document.querySelectorAll('[data-seek]').forEach((b) => b.addEventListener('click', () => seek(+b.dataset.seek)));
-    const deep = /^#t=([\d.]+)$/.exec(location.hash);
+    const deep = /[?#&]t=([\d.]+)/.exec(location.search + location.hash);
     if (deep) seek(+deep[1]);
   }
 

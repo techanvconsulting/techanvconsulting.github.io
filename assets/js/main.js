@@ -38,7 +38,7 @@ const metrics = all('.metrics div');
 const numbers = $('.numbers');
 const railCards = [...all('.rail')].map((element) => ({ element }));
 const story = $('.story');
-const lastProject = $('.project:last-child .showcase');
+const lastStage = $('.screening');
 let bar, height, lift, nightTop, dayTop, finaleTop, duration, screenHeight, screenWidth;
 let startY, fullY, split;
 let wheel;
@@ -160,7 +160,7 @@ function updateSpread() {
     transition ? 1 - smooth(range(daylight, 0.1, 0.6)) + smooth(range(daylight, 0.96, 1)) : 1,
   );
   day.style.transform = transition && daylight < 1 ? `scale(${0.5 + 0.5 * expand})` : '';
-  lastProject.style.translate = transition && daylight > 0 ? `${-split * expand}vw 0` : '';
+  lastStage.style.translate = transition && daylight > 0 ? `${-split * expand}vw 0` : '';
   for (const { element, top, height: size } of railCards) {
     const progress = range(y + screenHeight, top, top + size);
     const enter = smooth(range(y + screenHeight, top, top + 160));
@@ -424,7 +424,7 @@ const observer = new IntersectionObserver((entries) => {
   }
   syncPlayback();
 });
-all('.preview video, .poster video, .orbit, .photo').forEach((item) => observer.observe(item));
+all('.preview video, .poster video, .orbit, .screening, .photo').forEach((item) => observer.observe(item));
 reduced.addEventListener('change', () => {
   paused = reduced.matches || !!navigator.connection?.saveData;
   syncPlayback();

@@ -15,3 +15,5 @@ Sources and licences are in `credits.json`. Download a track again from its page
 
 Direction follows the Cinetic Studio skill (github.com/Leonxlnx/cinetic, MIT). `vendor/` holds three of its scripts.
 Inter and JetBrains Mono are under the SIL Open Font License.
+
+The homepage chapter uses short silent cuts. After rebuilding a film, run `python previews.py <film>` and then `python pages.py`, which also rewrites the films chapter in `index.html` and the video entries in `sitemap.xml`.

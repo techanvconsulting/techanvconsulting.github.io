@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://techanv.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://techanv.com/lab/</loc>
@@ -21,42 +21,122 @@
   <url>
     <loc>https://techanv.com/openarmor/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/openarmor-card.jpg</video:thumbnail_loc>
+      <video:title>See what happened on a Windows endpoint.</video:title>
+      <video:description>OpenArmor is open-source endpoint detection for Windows. It records process, file and registry activity from a kernel driver.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/openarmor.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/secure-ai/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/secure-ai-card.jpg</video:thumbnail_loc>
+      <video:title>Stop the merge, fix the line</video:title>
+      <video:description>Warden by TechAnv turns security rules into a hard stop for AI coding agents. See one leaked key block its own merge.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/secure-ai.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/private-ai/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/private-ai-card.jpg</video:thumbnail_loc>
+      <video:title>Ask your PDFs without sending them away</video:title>
+      <video:description>A 22-second film about TechAnv&#x27;s local RAG app: question your PDFs with a language model that runs on your own computer, with no cloud API keys.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/private-ai.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/follow-the-data/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/follow-the-data-card.jpg</video:thumbnail_loc>
+      <video:title>Follow the data.</video:title>
+      <video:description>A script that saved an hour now moves customer data between five tools. See how TechAnv traces it, finds the weak points and redraws the map.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/follow-the-data.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/prompt-injection/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/prompt-injection-card.jpg</video:thumbnail_loc>
+      <video:title>How can an email give your AI orders?</video:title>
+      <video:description>A 23-second visual explainer on prompt injection: how hidden text in an email can steer an AI assistant, and which limits contain it.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/prompt-injection.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/file-watch/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/file-watch-card.jpg</video:thumbnail_loc>
+      <video:title>A file on your server changed. When?</video:title>
+      <video:description>Follow one edit to a server config into the Linux kernel and see how eBPF can turn a file write into an exact time you can investigate.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/file-watch.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/leaked-secret/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/leaked-secret-card.jpg</video:thumbnail_loc>
+      <video:title>You deleted the key. Git still has it.</video:title>
+      <video:description>A 21-second explainer on why deleting an API key from your code does not remove it from Git, and what to do first.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/leaked-secret.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/fix-first/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/fix-first-card.jpg</video:thumbnail_loc>
+      <video:title>Hundreds of findings. Start with one.</video:title>
+      <video:description>A 21-second film on how a TechAnv security review maps sensitive data and turns a wall of findings into a prioritized list.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/fix-first.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/zero-trust/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/zero-trust-card.jpg</video:thumbnail_loc>
+      <video:title>What zero trust means, seen from above</video:title>
+      <video:description>A 22 second film. One stolen password walks through a building twice. The second time, every door asks for itself.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/zero-trust.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://techanv.com/run-it-yourself/</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://techanv.com/assets/films/run-it-yourself-card.jpg</video:thumbnail_loc>
+      <video:title>Run the AI on your website yourself.</video:title>
+      <video:description>TechAnv AI is an open-source platform for adding AI agents, content tools and analytics to websites. Host it where you choose.</video:description>
+      <video:content_loc>https://techanv.com/assets/films/run-it-yourself.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+05:30</video:publication_date>
+    </video:video>
   </url>
   <!-- /films -->
 

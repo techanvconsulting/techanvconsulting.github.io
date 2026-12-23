@@ -114,7 +114,79 @@
           },
           "mainEntity": {
             "@id": "https://techanv.com/#company"
+          },
+          "hasPart": {
+            "@id": "https://techanv.com/#films"
           }
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://techanv.com/#films",
+          "name": "Short films about how systems fail",
+          "url": "https://techanv.com/films/",
+          "numberOfItems": 10,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "See what happened on a Windows endpoint.",
+              "url": "https://techanv.com/openarmor/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Stop the merge, fix the line",
+              "url": "https://techanv.com/secure-ai/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Ask your PDFs without sending them away",
+              "url": "https://techanv.com/private-ai/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Follow the data.",
+              "url": "https://techanv.com/follow-the-data/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "How can an email give your AI orders?",
+              "url": "https://techanv.com/prompt-injection/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "A file on your server changed. When?",
+              "url": "https://techanv.com/file-watch/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "You deleted the key. Git still has it.",
+              "url": "https://techanv.com/leaked-secret/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Hundreds of findings. Start with one.",
+              "url": "https://techanv.com/fix-first/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "What zero trust means, seen from above",
+              "url": "https://techanv.com/zero-trust/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Run the AI on your website yourself.",
+              "url": "https://techanv.com/run-it-yourself/"
+            }
+          ]
         }
       ]
     }
@@ -125,11 +197,13 @@
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css?v=1faf26cbedf9">
   <script src="assets/js/lenis-1.3.32.min.js?v=b5f3866e7e1e" defer></script>
-  <script src="assets/js/main.js?v=0f3398ea8123" defer></script>
+  <script src="assets/js/main.js?v=d1d2f03530cf" defer></script>
   <link rel="stylesheet" href="assets/css/signals.css?v=7cbe28e266b7">
   <script src="assets/js/signals.js?v=64a2b4bd32b2" defer></script>
   <link rel="stylesheet" href="assets/css/wordmark.css?v=e933b6b6c870">
   <script defer src="assets/js/wordmark.js?v=03b72ed34098"></script>
+  <link rel="stylesheet" href="assets/css/reel.css?v=c345815bc316">
+  <script src="assets/js/reel.js?v=68fe1ad2d98d" defer></script>
 </head>
 <body>
   <a class="skip" href="#home">Skip to content</a>
@@ -141,6 +215,7 @@
       <a href="#services">Services</a>
       <button data-gallery="0">Gallery</button>
       <a href="#case-studies">Case Studies</a>
+      <a href="#films">Films</a>
       <a href="#about">About</a>
       <a class="mobile" href="https://blog.techanv.com">Blog</a>
     </nav>
@@ -305,6 +380,75 @@
           </div>
         </div>
       </section>
+
+      <!-- films: written by filmkit/pages.py -->
+      <section class="split films" id="films" aria-labelledby="films-title">
+        <div class="rail">
+          <div class="work-index">
+            <p class="micro">Films <span class="reel-count">01 / 10</span></p>
+            <a href="openarmor/"><b>01</b>Windows endpoint detection</a>
+            <a href="secure-ai/"><b>02</b>AI code security</a>
+            <a href="private-ai/"><b>03</b>Private document AI</a>
+            <a href="follow-the-data/"><b>04</b>Data flow mapping</a>
+            <a href="prompt-injection/"><b>05</b>Prompt injection</a>
+            <a href="file-watch/"><b>06</b>Linux file monitoring</a>
+            <a href="leaked-secret/"><b>07</b>Leaked keys in Git</a>
+            <a href="fix-first/"><b>08</b>Security review</a>
+            <a href="zero-trust/"><b>09</b>Zero trust</a>
+            <a href="run-it-yourself/"><b>10</b>Self-hosted AI agents</a>
+          </div>
+          <div class="summary">
+            <h2 id="films-title">Short films about how systems fail.</h2>
+            <p>Each one shows a single problem we work on, in about twenty seconds.</p>
+            <a class="btn arrow" href="films/">Watch all with sound</a>
+          </div>
+        </div>
+        <div class="screening">
+          <ol class="screen">
+            <li class="film" data-clip="assets/films/home/openarmor"><a href="openarmor/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/openarmor-tall.webp" width="720" height="1280"><img src="assets/films/home/openarmor.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “See what happened on a Windows endpoint”"></picture><time class="micro" datetime="PT20S">0:20</time></figure>
+              <h3 class="arrow">See what happened on a Windows endpoint.</h3>
+              <p>An attacker who gets onto a machine will often clear the event log on the way out. OpenArmor records activity from a kernel driver, so there is a second account to read.</p></a></li>
+            <li class="film" data-clip="assets/films/home/secure-ai"><a href="secure-ai/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/secure-ai-tall.webp" width="720" height="1280"><img src="assets/films/home/secure-ai.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “Stop the merge, fix the line”"></picture><time class="micro" datetime="PT21S">0:21</time></figure>
+              <h3 class="arrow">Stop the merge, fix the line</h3>
+              <p>AI coding agents write quickly, and a mistake can reach your main branch just as fast. Warden makes the security check a condition of merging.</p></a></li>
+            <li class="film" data-clip="assets/films/home/private-ai"><a href="private-ai/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/private-ai-tall.webp" width="720" height="1280"><img src="assets/films/home/private-ai.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “Ask your PDFs without sending them away”"></picture><time class="micro" datetime="PT22S">0:22</time></figure>
+              <h3 class="arrow">Ask your PDFs without sending them away</h3>
+              <p>Our local RAG app answers questions about your PDF files with a language model that runs on your own computer. The film follows one handbook page from paper to answer.</p></a></li>
+            <li class="film" data-clip="assets/films/home/follow-the-data"><a href="follow-the-data/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/follow-the-data-tall.webp" width="720" height="1280"><img src="assets/films/home/follow-the-data.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “Follow the data”"></picture><time class="micro" datetime="PT22S">0:22</time></figure>
+              <h3 class="arrow">Follow the data.</h3>
+              <p>The script one person wrote to save an hour is now running every night, moving customer data between five different tools. The first thing we do is follow that data.</p></a></li>
+            <li class="film" data-clip="assets/films/home/prompt-injection"><a href="prompt-injection/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/prompt-injection-tall.webp" width="720" height="1280"><img src="assets/films/home/prompt-injection.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “How can an email give your AI orders?”"></picture><time class="micro" datetime="PT23S">0:23</time></figure>
+              <h3 class="arrow">How can an email give your AI orders?</h3>
+              <p>An AI assistant reads your request and the email you gave it as one stream of text. An instruction hidden in that email can end up steering what it does next.</p></a></li>
+            <li class="film" data-clip="assets/films/home/file-watch"><a href="file-watch/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/file-watch-tall.webp" width="720" height="1280"><img src="assets/films/home/file-watch.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “A file on your server changed. When?”"></picture><time class="micro" datetime="PT20S">0:20</time></figure>
+              <h3 class="arrow">A file on your server changed. When?</h3>
+              <p>Someone edits one word in a server’s SSH config. This film follows that edit into the Linux kernel and back out as a time you can check against your schedule.</p></a></li>
+            <li class="film" data-clip="assets/films/home/leaked-secret"><a href="leaked-secret/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/leaked-secret-tall.webp" width="720" height="1280"><img src="assets/films/home/leaked-secret.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “You deleted the key. Git still has it”"></picture><time class="micro" datetime="PT21S">0:21</time></figure>
+              <h3 class="arrow">You deleted the key. Git still has it.</h3>
+              <p>Removing a key from a file creates a new commit. The commits before it still hold the key, and so does every clone. This film shows what to fix, and in which order.</p></a></li>
+            <li class="film" data-clip="assets/films/home/fix-first"><a href="fix-first/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/fix-first-tall.webp" width="720" height="1280"><img src="assets/films/home/fix-first.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “Hundreds of findings. Start with one”"></picture><time class="micro" datetime="PT21S">0:21</time></figure>
+              <h3 class="arrow">Hundreds of findings. Start with one.</h3>
+              <p>A scanner lists everything it can see and marks most of it urgent. This film shows how we decide what your engineers should fix first.</p></a></li>
+            <li class="film" data-clip="assets/films/home/zero-trust"><a href="zero-trust/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/zero-trust-tall.webp" width="720" height="1280"><img src="assets/films/home/zero-trust.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “What zero trust means, seen from above”"></picture><time class="micro" datetime="PT22S">0:22</time></figure>
+              <h3 class="arrow">What zero trust means, seen from above</h3>
+              <p>Zero trust sounds like a product. It is a decision about doors: being inside the building stops counting as permission. This film walks one thief through the same floor plan twice.</p></a></li>
+            <li class="film" data-clip="assets/films/home/run-it-yourself"><a href="run-it-yourself/">
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/run-it-yourself-tall.webp" width="720" height="1280"><img src="assets/films/home/run-it-yourself.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “Run the AI on your website yourself”"></picture><time class="micro" datetime="PT21S">0:20</time></figure>
+              <h3 class="arrow">Run the AI on your website yourself.</h3>
+              <p>Adding an AI assistant to a website often means sending customer conversations to a third party. TechAnv AI gives developers the option to host the platform themselves.</p></a></li>
+          </ol>
+        </div>
+      </section>
+      <!-- /films -->
     </div>
 
     <div class="day">
@@ -350,7 +494,7 @@
     <button data-contact="talk" class="arrow">Let’s Talk</button>
     <div>
       <address><a href="mailto:contact@techanv.com">contact@techanv.com</a><a href="tel:+919407601376">+91 94076 01376</a>Ramkrishnapur, Pakhanjur<br>Chhattisgarh 494776, India</address>
-      <div><a href="studio/">Signal Studio</a><a href="lab/">Engineering lab</a><a href="https://blog.techanv.com">Blog</a><a href="https://projects.techanv.com">Projects</a><a href="https://github.com/techanvconsulting">GitHub</a></div>
+      <div><a href="films/">Films</a><a href="studio/">Signal Studio</a><a href="lab/">Engineering lab</a><a href="https://blog.techanv.com">Blog</a><a href="https://projects.techanv.com">Projects</a><a href="https://github.com/techanvconsulting">GitHub</a></div>
       <div><a href="https://www.linkedin.com/company/techanv">LinkedIn</a><a href="https://www.instagram.com/techanvconsulting">Instagram</a></div>
       <a href="#home">Back to top ↑</a>
     </div>
