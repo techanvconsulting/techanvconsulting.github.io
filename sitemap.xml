@@ -12,4 +12,52 @@
     <loc>https://techanv.com/studio/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
+
+  <!-- films -->
+  <url>
+    <loc>https://techanv.com/films/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/openarmor/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/secure-ai/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/private-ai/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/follow-the-data/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/prompt-injection/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/file-watch/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/leaked-secret/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/fix-first/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/zero-trust/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://techanv.com/run-it-yourself/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <!-- /films -->
+
 </urlset>

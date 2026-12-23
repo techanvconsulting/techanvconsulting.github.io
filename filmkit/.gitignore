@@ -1,0 +1,7 @@
+/.work/
+/audio/*.mp3
+/venv
+/venv/
+__pycache__/
+*.pyc
+.uuid

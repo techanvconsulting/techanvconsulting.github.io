@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You deleted the key. Git still has it. | TechAnv</title>
+  <meta name="description" content="A 21-second explainer on why deleting an API key from your code does not remove it from Git, and what to do first.">
+  <link rel="canonical" href="https://techanv.com/leaked-secret/">
+  <link rel="icon" href="/assets/img/techanv-favicon.ico">
+  <meta name="theme-color" content="#cecece">
+  <meta property="og:title" content="You deleted the key. Git still has it. | TechAnv">
+  <meta property="og:description" content="A 21-second explainer on why deleting an API key from your code does not remove it from Git, and what to do first.">
+  <meta property="og:url" content="https://techanv.com/leaked-secret/">
+  <meta property="og:site_name" content="TechAnv Consulting">
+  <meta property="og:type" content="video.other">
+  <meta property="og:image" content="https://techanv.com/assets/films/leaked-secret.webp">
+  <meta property="og:video" content="https://techanv.com/assets/films/leaked-secret.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/films.css?v=c54ea3b6ff4b">
+  <script src="/assets/js/films.js?v=bbc755d6a225" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://techanv.com/#website", "url": "https://techanv.com/", "name": "TechAnv Consulting", "publisher": {"@id": "https://techanv.com/#company"}}, {"@type": "WebPage", "@id": "https://techanv.com/leaked-secret/#page", "name": "You deleted the key. Git still has it. | TechAnv", "description": "A 21-second explainer on why deleting an API key from your code does not remove it from Git, and what to do first.", "url": "https://techanv.com/leaked-secret/", "image": "https://techanv.com/assets/films/leaked-secret.webp", "inLanguage": "en", "isPartOf": {"@id": "https://techanv.com/#website"}, "publisher": {"@id": "https://techanv.com/#company"}, "mainEntity": {"@id": "https://techanv.com/leaked-secret/#main"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TechAnv", "item": "https://techanv.com/"}, {"@type": "ListItem", "position": 2, "name": "Films", "item": "https://techanv.com/films/"}, {"@type": "ListItem", "position": 3, "name": "You deleted the key. Git still has it.", "item": "https://techanv.com/leaked-secret/"}]}}, {"@id": "https://techanv.com/leaked-secret/#main", "@type": "VideoObject", "name": "You deleted the key. Git still has it.", "description": "A 21-second explainer on why deleting an API key from your code does not remove it from Git, and what to do first.", "thumbnailUrl": "https://techanv.com/assets/films/leaked-secret.webp", "contentUrl": "https://techanv.com/assets/films/leaked-secret.mp4", "uploadDate": "2026-12-23", "duration": "PT21S", "publisher": {"@type": "Organization", "name": "TechAnv Consulting", "url": "https://techanv.com/"}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="TechAnv Consulting home"><img src="/assets/img/techanv-logo.png" width="442" height="72" alt="TechAnv"></a>
+    <nav aria-label="Main"><a href="/films/">Films</a><a class="wide" href="/lab/">Lab</a><a class="wide" href="https://blog.techanv.com">Blog</a><a class="arrow" href="mailto:contact@techanv.com">Let’s talk</a></nav>
+  </header>
+  <main id="main">
+    <div class="lead"><h1>You deleted the key. Git still has it.</h1><p>Removing a key from a file creates a new commit. The commits before it still hold the key, and so does every clone. This film shows what to fix, and in which order.</p></div>
+    <section class="theatre" aria-label="Film">
+      <video controls playsinline preload="metadata" width="1920" height="1080" poster="/assets/films/leaked-secret.webp" data-base="/assets/films/leaked-secret" aria-label="Leaked secret film. The on-screen text is transcribed below.">
+        <source src="/assets/films/leaked-secret.webm" type='video/webm; codecs="av01.0.09M.10, opus"'>
+        <source src="/assets/films/leaked-secret.mp4" type="video/mp4">
+      </video>
+      <div class="bar">
+        <div><button data-format="wide" aria-pressed="true">Landscape</button><button data-format="vertical" aria-pressed="false">Vertical</button></div>
+        <div><a href="/assets/films/leaked-secret.webm" download>Download WebM</a><a href="/assets/films/leaked-secret.mp4" download>Download MP4</a></div>
+      </div>
+    </section>
+    <div class="beats">
+      <button data-seek="6.7"><img src="/assets/films/leaked-secret-1.webp" width="960" height="540" loading="lazy" alt=""><h2>Git keeps the old line</h2><p>A commit that removes a line leaves the earlier version readable. Anyone with the repository can run git log -p and see it.</p><time>Play from 0:06</time></button>
+      <button data-seek="13.4"><img src="/assets/films/leaked-secret-2.webp" width="960" height="540" loading="lazy" alt=""><h2>Revoke it first</h2><p>You can’t reach every clone and fork. Once the provider revokes the key, all of those copies stop working together.</p><time>Play from 0:13</time></button>
+      <button data-seek="18.2"><img src="/assets/films/leaked-secret-3.webp" width="960" height="540" loading="lazy" alt=""><h2>Catch the next one</h2><p>A scanner such as gitleaks reads a change before it is committed. The key is flagged while it’s still on one laptop.</p><time>Play from 0:18</time></button>
+    </div>
+    <div class="prose">
+      <section><h2>Start with the provider</h2><p>Revoke or rotate the key where it was issued, then move the replacement out of the code and into a secrets manager or environment variable. Check the provider’s logs for use you don’t recognize.</p></section>
+      <section><h2>Then rewrite the history</h2><p>Tools such as git filter-repo can remove the value from past commits. This changes commit IDs, so agree on a time with everyone who has a clone. Forks and cached copies may still hold the old value, which is why revoking comes first.</p></section>
+      <section><h2>Then scan every change</h2><p>Run gitleaks as a pre-commit hook and again in CI. The hook catches mistakes early. The CI job covers anyone who skipped the hook. Gitleaks is also part of the pipeline in Warden, our project for securing AI-led development.</p></section>
+      <section><h2>Go deeper</h2><div><ul><li><a class="arrow" href="https://blog.techanv.com/post/secrets-management-stop-hardcoding/">Secrets management on our blog</a></li><li><a class="arrow" href="https://github.com/gitleaks/gitleaks">Gitleaks on GitHub</a></li><li><a class="arrow" href="https://techanv.com/secure-ai/">Watch the Warden film</a></li></ul>
+        <details><summary>On-screen text</summary><ol><li>You deleted the key.</li><li>Git still has it.</li><li>One command brings it back.</li><li>Every clone keeps a copy.</li><li>Revoke the key first.</li><li>Every copy stops working.</li><li>Then clean the history.</li><li>Scan before every commit.</li><li>Revoke it. Then clean up.</li></ol></details>
+        <details><summary>About this film</summary><p>The key, commits and file are invented. git log -p and gitleaks are real. Terminal and scanner output is simplified for reading.</p><p>Music: <a href="https://freemusicarchive.org/music/Ketsa/cc-by-free-to-use-for-anything/too-fly/">“Too Fly” by Ketsa</a>, CC BY 4.0, excerpted and mixed with sound effects. Everything on screen is drawn in code. <a href="https://github.com/techanvconsulting/techanvconsulting.github.io/tree/main/filmkit">See the source</a>.</p></details>
+      </div></section>
+    </div>
+    <section class="ask"><h2>What’s slowing<br> your team down?</h2><a class="btn primary arrow" href="mailto:contact@techanv.com?subject=Help%20with%20a%20leaked%20secret">Email our engineers</a></section>
+    <a class="next" href="/fix-first/"><p>Next film, 21 seconds</p><h2 class="arrow">Hundreds of findings. Start with one.</h2></a>
+  </main>
+  <footer>
+    <div><a href="mailto:contact@techanv.com">contact@techanv.com</a><a href="tel:+919407601376">+91 94076 01376</a></div>
+    <div><a href="/">Home</a><a href="/films/">Films</a><a href="/lab/">Engineering lab</a><a href="/studio/">Signal Studio</a><a href="https://github.com/techanvconsulting">GitHub</a><a href="https://www.linkedin.com/company/techanv">LinkedIn</a></div>
+    <p>© TechAnv Consulting, Ramkrishnapur, Pakhanjur, Chhattisgarh, India</p>
+  </footer>
+</body>
+</html>
