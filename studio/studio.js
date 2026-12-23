@@ -17,7 +17,7 @@ const tau = 2 * Math.PI;
 const { sin, cos } = Math;
 
 // Work in the same coordinate space for the live preview and full-size download.
-function draw(target, design) {
+function draw(target, design, detail = 1) {
   const { shape, ink, twist, lines, frame } = design;
   const [primary, shadow, highlight, background] = inks[ink];
   const { width: w, height: h } = target;
@@ -48,7 +48,7 @@ function draw(target, design) {
   ctx.lineJoin = 'round';
   ctx.rotate(-0.15 + 0.14 * sin(phase));
   const spread = Math.max(w, h) / scale;
-  const steps = shape === 'tide' ? 300 : 480;
+  const steps = Math.round((shape === 'tide' ? 300 : 480) * detail);
   for (let i = 0; i < lines; i++) {
     const t = i / (lines - 1),
       v = t - 0.5;
@@ -88,7 +88,12 @@ function draw(target, design) {
 let state,
   playing = false,
   request,
-  lastTime;
+  lastTime,
+  lastFrame = 0,
+  slow = 0,
+  interval = 42,
+  quality = 1; // Lowered while playing if this device cannot keep up. A paused frame and the download are always full detail.
+const moving = () => playing && quality < 1;
 function read() {
   state = {};
   for (const key of controls) state[key] = $(`input[name=${key}]:checked`).value;
@@ -97,19 +102,21 @@ function read() {
 function paint() {
   $('#degrees').textContent = state.frame + '°';
   $('#frame').value = state.frame;
-  draw(canvas, state);
+  draw(canvas, state, moving() ? quality : 1);
 }
-function size() {
+function size(onlyIfChanged = false) {
   const [w, h] = formats[state.format];
   const ratio = Math.min(viewport.clientWidth / w, viewport.clientHeight / h);
-  const resolution = Math.min(ratio * devicePixelRatio, 1600 / Math.max(w, h));
+  const full = Math.min(ratio * devicePixelRatio, 1600 / Math.max(w, h));
+  const resolution = moving() ? full * quality : full;
   const width = Math.round(w * resolution);
   const height = Math.round(h * resolution);
+  const same = canvas.width === width && canvas.height === height;
   if (canvas.width !== width) canvas.width = width;
   if (canvas.height !== height) canvas.height = height;
   canvas.style.width = w * ratio + 'px';
   canvas.style.height = h * ratio + 'px';
-  paint();
+  if (!same || !onlyIfChanged) paint();
 }
 function refresh() {
   read();
@@ -134,7 +141,19 @@ function load(query) {
   refresh();
 }
 function tick(now) {
-  if (now - lastTime >= 42) {
+  // Time between frames includes painting on the graphics side, which a script timer cannot see.
+  const gap = now - lastFrame;
+  lastFrame = now;
+  slow = gap < 1000 ? slow * 0.7 + gap * 0.3 : 0;
+  if (slow > 38) {
+    slow = 0;
+    // Sharpness gives way first, but only to half. After that, draw fewer frames.
+    if (quality > 0.5) {
+      quality = Math.max(0.5, quality * 0.7);
+      size(true);
+    } else interval = Math.min(200, interval * 1.4);
+  }
+  if (now - lastTime >= interval) {
     state.frame = (state.frame + Math.min(4, Math.round((now - lastTime) / 50))) % 360;
     lastTime = now;
     paint();
@@ -144,14 +163,16 @@ function tick(now) {
 function play(on) {
   playing = on;
   cancelAnimationFrame(request);
+  if (!on && quality < 1) size(true);
   if (on && !document.hidden) {
-    lastTime = performance.now();
+    lastTime = lastFrame = performance.now();
+    slow = 0;
     request = requestAnimationFrame(tick);
   }
   $('#play').textContent = playing ? 'Pause' : 'Play';
 }
 load(params);
-new ResizeObserver(size).observe(viewport);
+new ResizeObserver(() => size(true)).observe(viewport);
 play(!motion.matches && !params.has('frame'));
 $('#play').onclick = () => play(!playing);
 motion.addEventListener('change', () => play(false));

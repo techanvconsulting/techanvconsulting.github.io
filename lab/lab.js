@@ -66,7 +66,7 @@ const scenarios = [
       for (let row = 0; row < 26; row++) {
         const y = 183 + row * 3.1;
         const points = [];
-        for (let x = 40; x <= 640; x += 3) {
+        for (let x = 40; x <= 640; x += 6) {
           const offset = x - event;
           const pulse = Math.exp(-Math.pow(offset / (27 + row * 0.65), 2));
           const peak = (112 - row * 1.6) * pulse * (0.74 + 0.26 * Math.cos(offset / 8 + row * 0.12));

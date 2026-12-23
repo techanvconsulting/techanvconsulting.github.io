@@ -25,17 +25,32 @@
   document.querySelectorAll('a.brand').forEach((link, index) => {
     const large = !!link.closest('footer');
     const id = `fold-${index}`;
+    // Every letter is its own layer, so the travelling pulse moves finished artwork instead of
+    // repainting the logo on each frame. The green and blue twins of a letter only fade in and out.
+    const [left, top, wide, tall] = large ? [22, 0, 390, 64] : [0, 0, 442, 72];
+    const layer = (name, i, content, style = '') =>
+      `<svg class="${name}" data-i="${i}" viewBox="${left} ${top} ${wide} ${tall}" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;${style}">${content}</svg>`;
+    const pen = 'fill="none" stroke-width="8.8" stroke-linecap="square" stroke-linejoin="round"';
     const paths = letters
-      .map((letter, i) =>
-        !letter.length
-          ? ''
-          : `<g class="glyph" data-i="${i}">${letter.map((d, j) => `<path pathLength="1" data-start="${i * 155 + j * 95}" d="${d}"/>`).join('')}</g>`,
-      )
+      .map((letter, i) => {
+        if (!letter.length) return '';
+        const strokes = letter
+          .map((d, j) => `<path data-start="${i * 155 + j * 95}" d="${d}"/>`)
+          .join('');
+        return (
+          layer('glyph', i, `<g stroke="currentColor" ${pen}>${strokes}</g>`) +
+          ['#00c6ba', '#5679ff']
+            .map((tint) => layer('glyph tint', i, `<g stroke="${tint}" ${pen}>${strokes.replace(/ data-start="\d+"/g, '')}</g>`, 'opacity:0'))
+            .join('')
+        );
+      })
       .join('');
     link.insertAdjacentHTML(
       'beforeend',
-      `<svg class="wordmark" aria-hidden="true" focusable="false" viewBox="${large ? '22 0 390 64' : '0 0 442 72'}">
-      <defs>
+      `<span class="wordmark" aria-hidden="true" style="position:relative;display:block;aspect-ratio:${wide}/${tall}">${paths}${layer(
+        'fold',
+        4,
+        `<defs>
         <linearGradient id="${id}" x1=".85" y1=".05" x2=".32" y2=".9">
           <stop stop-color="#00dfc3"/><stop offset=".49" stop-color="#176ce7"/><stop offset="1" stop-color="#3200fe"/>
         </linearGradient>
@@ -43,13 +58,13 @@
           <stop stop-color="#2300fc"/><stop offset="1" stop-color="#d000ee"/>
         </linearGradient>
       </defs>
-      <g stroke="currentColor" fill="none" stroke-width="8.8" stroke-linecap="square" stroke-linejoin="round">${paths}</g>
-      <g class="fold">
-        <path fill="url(#${id}-tail)" d="M264 36L276 55C281 64 296 59 292 47L282 30Z"/>
-        <path fill="url(#${id})" d="M234.5 46L256 8C259 2 267 2 270 8L291 46Q292.6 49 292.5 51C283 40 262 41 250 56C243 65 229 56 234.5 46Z"/>
-      </g></svg>`,
+      <path fill="url(#${id}-tail)" d="M264 36L276 55C281 64 296 59 292 47L282 30Z"/>
+      <path fill="url(#${id})" d="M234.5 46L256 8C259 2 267 2 270 8L291 46Q292.6 49 292.5 51C283 40 262 41 250 56C243 65 229 56 234.5 46Z"/>`,
+        `transform-box:border-box;transform-origin:${((262.6 - left) / wide) * 100}% ${((31.5 - top) / tall) * 100}%`,
+      )}</span>`,
     );
     const mark = link.querySelector('.wordmark');
+    const rise = (units) => `translateY(${((units / tall) * 100).toFixed(3)}%)`;
     const fold = mark.querySelector('.fold');
     const strokes = mark.querySelectorAll('[data-start]');
     let visible = false;
@@ -65,8 +80,6 @@
       lastStart = performance.now();
       const scale = large ? 1.18 : 0.78;
       for (const path of strokes) {
-        // Use the measured length rather than normalized dashes for Safari.
-        path.removeAttribute('pathLength');
         const length = Math.ceil(path.getTotalLength()) + 10;
         path.style.strokeDasharray = `${length} ${length}`;
         animations.push(
@@ -88,8 +101,8 @@
       animations.push(
         fold.animate(
           [
-            { transform: 'translateY(10px) scale(.1)', opacity: 0 },
-            { transform: 'translateY(-1px) scale(1.06)', opacity: 1, offset: 0.72 },
+            { transform: `${rise(10)} scale(.1)`, opacity: 0 },
+            { transform: `${rise(-1)} scale(1.06)`, opacity: 1, offset: 0.72 },
             { transform: 'none', opacity: 1 },
           ],
           { delay: 620 * scale, duration: 550 * scale, fill: 'backwards', easing: 'ease-out' },
@@ -101,13 +114,21 @@
         const lift = large ? 6 : 4;
         animations.push(
           glyph.animate(
-            [
-              { transform: 'none', stroke: 'currentColor' },
-              { transform: `translateY(-${lift}px)`, stroke: '#00c6ba', offset: 0.115 },
-              { transform: 'translateY(2px)', stroke: '#5679ff', offset: 0.23 },
-              { transform: 'none', stroke: 'currentColor', offset: 0.39 },
-              { transform: 'none', stroke: 'currentColor' },
-            ],
+            glyph.classList.contains('tint')
+              ? [
+                  { transform: 'none', opacity: 0 },
+                  { transform: rise(-lift), opacity: glyph.nextElementSibling?.matches('.tint') ? 1 : 0, offset: 0.115 },
+                  { transform: rise(2), opacity: glyph.nextElementSibling?.matches('.tint') ? 0 : 1, offset: 0.23 },
+                  { transform: 'none', opacity: 0, offset: 0.39 },
+                  { transform: 'none', opacity: 0 },
+                ]
+              : [
+                  { transform: 'none' },
+                  { transform: rise(-lift), offset: 0.115 },
+                  { transform: rise(2), offset: 0.23 },
+                  { transform: 'none', offset: 0.39 },
+                  { transform: 'none' },
+                ],
             {
               delay: 1500 * scale + Number(glyph.dataset.i) * 195,
               duration,
@@ -121,8 +142,8 @@
         fold.animate(
           [
             { transform: 'none' },
-            { transform: 'translateY(-4px) rotate(9deg) scale(1.12)', offset: 0.12 },
-            { transform: 'translateY(2px) rotate(-6deg) scale(.95,1.08)', offset: 0.24 },
+            { transform: `${rise(-4)} rotate(9deg) scale(1.12)`, offset: 0.12 },
+            { transform: `${rise(2)} rotate(-6deg) scale(.95,1.08)`, offset: 0.24 },
             { transform: 'none', offset: 0.38 },
             { transform: 'none' },
           ],

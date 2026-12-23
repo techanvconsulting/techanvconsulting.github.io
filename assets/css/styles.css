@@ -780,6 +780,7 @@ footer > div {
 footer a,
 address a {
   display: block;
+  min-height: 24px;
   width: fit-content;
 }
 footer p {
@@ -1646,6 +1647,7 @@ details[open] summary::after {
   .photo img {
     animation: pan 12s ease-in-out infinite alternate;
   }
+  .photo.away img,
   .motion-stopped .photo img {
     animation-play-state: paused;
   }

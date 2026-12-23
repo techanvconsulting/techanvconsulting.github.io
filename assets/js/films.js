@@ -5,13 +5,14 @@
     const video = theatre.querySelector('video');
     const base = video.dataset.base;
     const buttons = [...theatre.querySelectorAll('[data-format]')];
+    const small = matchMedia('(max-width: 760px)').matches;
     const show = (vertical, resume) => {
       const at = video.currentTime;
       const playing = !video.paused;
       const name = base + (vertical ? '-vertical' : '');
       theatre.classList.toggle('vertical', vertical);
       buttons.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.format === 'vertical') === vertical)));
-      video.poster = name + '.webp';
+      video.poster = small && vertical ? base.replace('/films/', '/films/home/') + '-tall.webp' : name + '.webp';
       video.querySelectorAll('source').forEach((s) => { s.src = name + (s.type.includes('webm') ? '.webm' : '.mp4'); });
       video.load();
       if (resume && at) video.addEventListener('loadedmetadata', () => { video.currentTime = at; if (playing) video.play().catch(() => {}); }, { once: true });
@@ -33,7 +34,7 @@
   if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
   const play = (card) => {
     const v = card.querySelector('video');
-    if (!v.src) v.src = v.canPlayType('video/webm; codecs="av01.0.09M.10"') ? v.dataset.webm : v.dataset.mp4;
+    if (!v.src) v.src = v.canPlayType('video/webm; codecs="av01.0.05M.10"') ? v.dataset.webm : v.dataset.mp4;
     v.play().then(() => v.classList.add('on')).catch(() => {});
   };
   const stop = (card) => { const v = card.querySelector('video'); v.pause(); v.classList.remove('on'); };

@@ -106,7 +106,7 @@ def film_page(m, following):
     base = f"/assets/films/{s}"
     tr = CREDITS[m.MUSIC["file"]]
     beats = "\n".join(
-        f'      <button data-seek="{t}"><img src="{base}-{i}.webp" width="960" height="540" loading="lazy" alt="">'
+        f'      <button data-seek="{t}"><img src="{base}-{i}.webp" srcset="{base}-{i}-480.webp 480w, {base}-{i}.webp 960w" sizes="(max-width: 760px) 92vw, 31vw" width="960" height="540" loading="lazy" decoding="async" alt="">'
         f'<h2>{e(h)}</h2><p>{e(d)}</p><time>Play from {clock(t)}</time></button>' for i, (t, h, d) in enumerate(p["beats"], 1))
     secs = "\n".join(f"      <section><h2>{e(h)}</h2><p>{e(d)}</p></section>" for h, d in p["sections"])
     links = "".join(f'<li><a class="arrow" href="{e(u)}">{e(n)}</a></li>' for n, u in p["links"])
@@ -114,10 +114,12 @@ def film_page(m, following):
     subject = p["cta"].replace("&", "%26").replace(" ", "%20").replace("?", "%3F")
     body = f"""    <div class="lead"><h1>{e(p['title'])}</h1><p>{e(p['intro'])}</p></div>
     <section class="theatre" aria-label="Film">
-      <video controls playsinline preload="metadata" width="1920" height="1080" poster="{base}.webp" data-base="{base}" aria-label="{e(p['name'])} film. The on-screen text is transcribed below.">
+      <video controls playsinline preload="metadata" width="1920" height="1080" data-base="{base}" aria-label="{e(p['name'])} film. The on-screen text is transcribed below.">
         <source src="{base}.webm" type='video/webm; codecs="av01.0.09M.10, opus"'>
         <source src="{base}.mp4" type="video/mp4">
       </video>
+      <script>document.currentScript.previousElementSibling.poster = matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? '{base.replace("/films/", "/films/home/")}-tall.webp' : '{base}.webp'</script>
+      <noscript><img src="{base}.webp" width="1920" height="1080" alt=""></noscript>
       <div class="bar">
         <div><button data-format="wide" aria-pressed="true">Landscape</button><button data-format="vertical" aria-pressed="false">Vertical</button></div>
         <div><a href="{base}.webm" download>Download WebM</a><a href="{base}.mp4" download>Download MP4</a></div>
@@ -147,7 +149,7 @@ def film_page(m, following):
 
 def index_page(ms):
     cards = "\n".join(
-        f"""      <a class="film" href="/{m.SLUG}/"><figure><img src="/assets/films/{m.SLUG}.webp" width="1920" height="1080" alt=""{' loading="lazy"' if i > 1 else ''}><video muted loop playsinline preload="none" data-webm="/assets/films/{m.SLUG}.webm" data-mp4="/assets/films/{m.SLUG}.mp4" aria-hidden="true"></video></figure><div><div><h2 class="arrow">{e(m.PAGE['title'])}</h2></div><time>{clock(m.SECONDS)}</time></div><p>{e(m.PAGE['intro'])}</p></a>"""
+        f"""      <a class="film" href="/{m.SLUG}/"><figure><img src="/assets/films/home/{m.SLUG}.webp" srcset="/assets/films/home/{m.SLUG}-640.webp 640w, /assets/films/home/{m.SLUG}.webp 1280w{f', /assets/films/{m.SLUG}.webp 1920w' if i % 5 == 0 else ''}" sizes="(max-width: 760px) 92vw, {'97vw' if i % 5 == 0 else '48vw'}" width="1280" height="720" alt="" decoding="async"{' loading="lazy"' if i else ' fetchpriority="high"'}><video muted loop playsinline preload="none" data-webm="/assets/films/home/{m.SLUG}.webm" data-mp4="/assets/films/home/{m.SLUG}.mp4" aria-hidden="true"></video></figure><div><div><h2 class="arrow">{e(m.PAGE['title'])}</h2></div><time>{clock(m.SECONDS)}</time></div><p>{e(m.PAGE['intro'])}</p></a>"""
         for i, m in enumerate(ms))
     desc = "Short films from TechAnv on security, AI and the systems behind them. Every frame is drawn in code, and the source is public."
     body = f"""    <div class="lead"><h1>Short films about how systems fail.</h1><p>Each one takes a single problem we work on and shows it happening. They run about twenty seconds, make sense with the sound off, and are drawn entirely in code.</p></div>
@@ -165,7 +167,7 @@ def homepage(ms):
     html = page.read_text()
     index = "\n".join(f'            <a href="{m.SLUG}/"><b>{i:02d}</b>{e(SEARCH[m.SLUG][0])}</a>' for i, m in enumerate(ms, 1))
     cards = "\n".join(f"""            <li class="film" data-clip="assets/films/home/{m.SLUG}"><a href="{m.SLUG}/">
-              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/{m.SLUG}-tall.webp" width="720" height="1280"><img src="assets/films/home/{m.SLUG}.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “{e(m.PAGE['title'].rstrip('.'))}”"></picture><time class="micro" datetime="PT{round(m.SECONDS)}S">{clock(m.SECONDS)}</time></figure>
+              <figure><picture><source media="(max-width: 800px), (max-height: 539px)" srcset="assets/films/home/{m.SLUG}-tall.webp" width="720" height="1280"><img src="assets/films/home/{m.SLUG}.webp" srcset="assets/films/home/{m.SLUG}-640.webp 640w, assets/films/home/{m.SLUG}.webp 1280w" sizes="68vw" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the film “{e(m.PAGE['title'].rstrip('.'))}”"></picture><time class="micro" datetime="PT{round(m.SECONDS)}S">{clock(m.SECONDS)}</time></figure>
               <h3 class="arrow">{e(m.PAGE['title'])}</h3>
               <p>{e(m.PAGE['intro'])}</p></a></li>""" for m in ms)
     chapter = f"""      <!-- films: written by filmkit/pages.py -->
@@ -199,12 +201,15 @@ def homepage(ms):
     data["@graph"] = graph
     text = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/").replace("\n", "\n    ")
     html = html[: ld.start(2)] + text + html[ld.end(2):]
-    for path in ("assets/css/styles.css", "assets/js/main.js", "assets/js/motion.js", "assets/css/signals.css", "assets/js/signals.js", "assets/css/reel.css", "assets/js/reel.js"):
+    for path in ("assets/css/styles.css", "assets/js/main.js", "assets/js/motion.js", "assets/css/signals.css", "assets/js/signals.js", "assets/js/wordmark.js", "assets/css/reel.css", "assets/js/reel.js"):
         html = re.sub(re.escape(path) + r"(\?v=\w+)?\"", v(path)[1:] + '"', html)
     page.write_text(html)
     for name in ("lab", "studio"):
         other = ROOT / name / "index.html"
-        other.write_text(re.sub(r'assets/js/motion\.js(\?v=\w+)?"', v("assets/js/motion.js")[1:] + '"', other.read_text()))
+        text = other.read_text()
+        for script in ("motion", "wordmark"):
+            text = re.sub(rf'assets/js/{script}\.js(\?v=\w+)?"', v(f"assets/js/{script}.js")[1:] + '"', text)
+        other.write_text(re.sub(rf'"{name}\.js(\?v=\w+)?"', '"' + v(f"{name}/{name}.js").split("/")[-1] + '"', text))
 
 
 def video_entry(m):

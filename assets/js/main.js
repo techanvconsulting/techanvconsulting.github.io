@@ -393,11 +393,29 @@ const artwork = $('#gallery video');
 const projects = [...all('.project')];
 let current = 0;
 const onScreen = new Set();
+// Stills arrive just before their chapter, and clips wait until the page itself has loaded.
+let loaded = document.readyState === 'complete';
+addEventListener('load', () => {
+  loaded = true;
+  syncPlayback();
+});
+const stills = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.poster = target.dataset.poster;
+      stills.unobserve(target);
+    }
+  },
+  { rootMargin: '1200px 0px' },
+);
+all('video[data-poster]').forEach((video) => stills.observe(video));
 const chapterControl = $('.chapter-playback');
 let paused = reduced.matches || !!navigator.connection?.saveData;
 function playClip(video, play) {
   if (!play) return video.pause();
   if (!video.paused) return;
+  if (!loaded) return;
   if (!video.src) video.src = (compact.matches && video.dataset.portrait) || video.dataset.src;
   video.muted = true;
   video.play().catch((error) => {
@@ -431,6 +449,7 @@ const observer = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (entry.isIntersecting) onScreen.add(entry.target);
     else onScreen.delete(entry.target);
+    entry.target.classList.toggle('away', !entry.isIntersecting);
   }
   syncPlayback();
 });
@@ -455,7 +474,7 @@ function showArt(index) {
   const preset = ['shape=knot&ink=iris', 'shape=bloom&ink=ember', 'shape=tide&ink=lime'];
   $('#design-link').href = 'studio/?' + preset[current];
   $('#gallery .counter').textContent = `${current + 1}/${projects.length}`;
-  artwork.poster = project.querySelector('video').poster;
+  artwork.poster = `assets/media/form-${current + 1}.webp`;
   artwork.removeAttribute('src');
   artwork.dataset.src = `assets/media/form-${current + 1}.mp4`;
   artwork.load();

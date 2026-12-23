@@ -29,6 +29,9 @@ def cut(slug):
         ff(*clip, "-c:v", "libsvtav1", "-preset", 8, "-crf", 35, "-g", 240, "-pix_fmt", "yuv420p10le", "-svtav1-params", "lp=2", "-cues_to_front", 1, HOME / f"{name}.webm")
         ff(*clip, "-c:v", "libx264", "-threads", 2, "-preset", "fast", "-crf", 27, "-pix_fmt", "yuv420p", "-movflags", "+faststart", HOME / f"{name}.mp4")
         ff("-i", FILMS / f"{src}.webp", "-vf", f"scale={size}:flags=lanczos", "-quality", 82, HOME / f"{name}.webp")
+    ff("-i", HOME / f"{slug}.webp", "-vf", "scale=640:-2:flags=lanczos", "-quality", 78, HOME / f"{slug}-640.webp")
+    for i in (1, 2, 3):
+        ff("-i", FILMS / f"{slug}-{i}.webp", "-vf", "scale=480:-2:flags=lanczos", "-quality", 78, FILMS / f"{slug}-{i}-480.webp")
     # JPEG because several link unfurlers still ignore WebP.
     ff("-i", FILMS / f"{slug}.webp", "-vf", "scale=1280:720:flags=lanczos", "-pix_fmt", "yuvj420p", "-q:v", 3, FILMS / f"{slug}-card.jpg")
     return slug
