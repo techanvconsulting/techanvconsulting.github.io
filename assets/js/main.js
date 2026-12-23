@@ -38,7 +38,8 @@ const metrics = all('.metrics div');
 const numbers = $('.numbers');
 const railCards = [...all('.rail')].map((element) => ({ element }));
 const story = $('.story');
-const lastStage = $('.screening');
+// A cached page can briefly run a newer script, so fall back when the films chapter is missing.
+const lastStage = $('.screening') || $('.project:last-child .showcase');
 let bar, height, lift, nightTop, dayTop, finaleTop, duration, screenHeight, screenWidth;
 let startY, fullY, split;
 let wheel;
