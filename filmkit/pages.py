@@ -114,7 +114,7 @@ def film_page(m, following):
     subject = p["cta"].replace("&", "%26").replace(" ", "%20").replace("?", "%3F")
     body = f"""    <div class="lead"><h1>{e(p['title'])}</h1><p>{e(p['intro'])}</p></div>
     <section class="theatre" aria-label="Film">
-      <video controls playsinline preload="metadata" width="1920" height="1080" data-base="{base}" aria-label="{e(p['name'])} film. The on-screen text is transcribed below.">
+      <video controls playsinline preload="none" width="1920" height="1080" data-base="{base}" aria-label="{e(p['name'])} film. The on-screen text is transcribed below.">
         <source src="{base}.webm" type='video/webm; codecs="av01.0.09M.10, opus"'>
         <source src="{base}.mp4" type="video/mp4">
       </video>

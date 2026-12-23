@@ -19,6 +19,10 @@
     };
     buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.format === 'vertical', true)));
     if (matchMedia('(max-width: 760px) and (orientation: portrait)').matches) show(true, false);
+    // The page asks for nothing until the format is settled, so only one version is ever fetched.
+    addEventListener('load', () => {
+      if (video.preload === 'none') video.preload = 'metadata';
+    });
 
     const seek = (t) => {
       const go = () => { video.currentTime = t; video.play().catch(() => {}); };
